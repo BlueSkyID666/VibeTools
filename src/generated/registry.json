@@ -1,0 +1,180 @@
+{
+  "$schema": "https://vibetools.dev/schemas/tools-registry.schema.json",
+  "schemaVersion": 2,
+  "generatedBy": "scripts/generate-registry.mjs",
+  "platformVersion": "1.0.0",
+  "inputDigest": "043dc67ca1a49a40e932a31e5de238261f9fae597498c1ceea36207cdce56dc0",
+  "tools": [
+    {
+      "id": "excalidraw",
+      "version": "1.0.0",
+      "kind": "web",
+      "name": "Excalidraw",
+      "description": "手绘风格白板，适合快速画架构图、流程图与草图。",
+      "category": "design",
+      "icon": {
+        "type": "lucide",
+        "name": "pen-tool"
+      },
+      "tags": [
+        "whiteboard",
+        "diagram"
+      ],
+      "author": {
+        "name": "Excalidraw",
+        "url": "https://excalidraw.com"
+      },
+      "license": "MIT",
+      "status": "stable",
+      "route": "/tools/excalidraw",
+      "trust": {
+        "level": "verified",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "curator-a"
+      },
+      "featured": true,
+      "sourceHash": "e90d6ee3c5bb218cd9b95f75030b5dfc9c69d88730537934163f9a3cf158d239",
+      "sourcePath": "tools/excalidraw",
+      "web": {
+        "url": "https://excalidraw.com",
+        "mode": "link",
+        "embedAllowed": false,
+        "launchPath": "/go/excalidraw"
+      }
+    },
+    {
+      "id": "hello-world",
+      "version": "1.0.0",
+      "kind": "native",
+      "name": "Hello World",
+      "description": "最小客户端工具示例：输入名字即返回问候，用于验证清单、注册表与 ToolHost 动态加载链路。",
+      "category": "developer",
+      "icon": {
+        "type": "lucide",
+        "name": "sparkles"
+      },
+      "tags": [
+        "demo",
+        "client",
+        "hello"
+      ],
+      "author": {
+        "name": "VibeTools Core",
+        "github": "vibetools"
+      },
+      "license": "MIT",
+      "status": "stable",
+      "route": "/tools/hello-world",
+      "trust": {
+        "level": "official",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "vibetools-core"
+      },
+      "featured": true,
+      "sourceHash": "313e202575165f438928e02ecfc8d8281fb477a5e9222428f04de17ffeac0d0e",
+      "sourcePath": "tools/hello-world",
+      "native": {
+        "runtime": "client",
+        "entry": "./HelloTool.tsx",
+        "permissions": [],
+        "capabilities": [
+          "text/plain"
+        ]
+      }
+    },
+    {
+      "id": "pdf-squeezer",
+      "version": "1.0.0",
+      "kind": "download",
+      "name": "PDF Squeezer",
+      "description": "跨平台 PDF 压缩桌面工具，支持批量处理与压缩前后体积对比。",
+      "category": "pdf",
+      "icon": {
+        "type": "lucide",
+        "name": "archive"
+      },
+      "tags": [
+        "pdf",
+        "compress"
+      ],
+      "author": {
+        "name": "PDF Squeezer Team",
+        "url": "https://example.com"
+      },
+      "license": "Proprietary",
+      "status": "stable",
+      "route": "/tools/pdf-squeezer",
+      "trust": {
+        "level": "community"
+      },
+      "featured": false,
+      "sourceHash": "d988713668926bc9e6178db9213e4c3c199814aa713944b4f7c1fcec5ea5a831",
+      "sourcePath": "tools/pdf-squeezer",
+      "download": {
+        "releaseNotesUrl": "https://example.com/pdf-squeezer/changelog",
+        "platforms": [
+          {
+            "os": "windows",
+            "arch": "x64",
+            "format": "exe",
+            "url": "https://downloads.example.com/pdf-squeezer/1.0.0/PDFSqueezer-1.0.0-x64.exe",
+            "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+            "sizeBytes": 10485760,
+            "artifactVersion": "1.0.0",
+            "channel": "stable"
+          },
+          {
+            "os": "macos",
+            "arch": "arm64",
+            "format": "dmg",
+            "url": "https://downloads.example.com/pdf-squeezer/1.0.0/PDFSqueezer-1.0.0-arm64.dmg",
+            "sha256": "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+            "sizeBytes": 12582912,
+            "artifactVersion": "1.0.0",
+            "channel": "stable",
+            "signature": {
+              "type": "apple-notarized",
+              "signer": "PDF Squeezer Team"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "photopea",
+      "version": "1.0.0",
+      "kind": "web",
+      "name": "Photopea",
+      "description": "在线图片编辑器，支持 PSD、AI、Sketch、XCF 等格式，无需安装。",
+      "category": "media",
+      "icon": {
+        "type": "lucide",
+        "name": "image"
+      },
+      "tags": [
+        "photo",
+        "psd",
+        "editor"
+      ],
+      "author": {
+        "name": "Photopea",
+        "url": "https://www.photopea.com"
+      },
+      "license": "Proprietary",
+      "status": "stable",
+      "route": "/tools/photopea",
+      "trust": {
+        "level": "community"
+      },
+      "featured": false,
+      "sourceHash": "404103ceb2c8561e31eb78694b11a64fcf4f7cd8ceb384972c0121c7560ed063",
+      "sourcePath": "tools/photopea",
+      "web": {
+        "url": "https://www.photopea.com",
+        "mode": "link",
+        "embedAllowed": false,
+        "launchPath": "/go/photopea"
+      }
+    }
+  ]
+}

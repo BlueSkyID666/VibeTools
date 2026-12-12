@@ -968,6 +968,7 @@ flowchart LR
         },
         "featured": { "type": "boolean" },
         "sourceHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "sourcePath": { "type": "string" },
         "native": { "$ref": "#/$defs/native" },
         "web": { "$ref": "#/$defs/web" },
         "download": { "$ref": "#/$defs/download" }
@@ -994,6 +995,8 @@ flowchart LR
       "properties": {
         "runtime": { "enum": ["client", "wasm", "api"] },
         "entry": { "type": "string" },
+        "worker": { "type": "string" },
+        "server": { "type": "string" },
         "apiBase": { "type": "string", "pattern": "^/api/t/[a-z0-9-]+$" },
         "permissions": { "type": "array", "items": { "type": "string" } },
         "capabilities": { "type": "array", "items": { "type": "string" } },
@@ -1048,6 +1051,7 @@ flowchart LR
       "additionalProperties": false,
       "required": ["platforms"],
       "properties": {
+        "releaseNotesUrl": { "type": "string" },
         "platforms": { "type": "array", "items": { "$ref": "#/$defs/artifact" } }
       }
     },
@@ -1846,5 +1850,6 @@ Schema 管结构，本节管**跨字段、文件系统、策略与引用**。错
 |---|---|---|
 | 0.1.0 | 2026-12-12 | 首版：仅 `native`，三种 runtime，注册表 `schemaVersion` 1 |
 | 0.2.0 | 2026-12-12 | 破坏性扩展：`kind` 三形态；`web`/`download` 分支；`screenshots`、制品与完整性；策展数据与信任；注册表 `schemaVersion` 2；native 的 `entry` 统一为 `.tsx` UI，`worker`/`server` 承载计算；提交=GitHub 协作者 + PR，下载制品走 GitHub Releases/外链 |
+| 0.2.1 | 2026-12-12 | 注册表 schema 补齐生成器实际字段：`native.worker`、`native.server`、`sourcePath`、`download.releaseNotesUrl`；与 `scripts/generate-registry.mjs` 对齐 |
 
 

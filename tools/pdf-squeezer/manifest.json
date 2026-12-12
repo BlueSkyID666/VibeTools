@@ -1,0 +1,41 @@
+{
+  "manifestVersion": 1,
+  "id": "pdf-squeezer",
+  "version": "1.0.0",
+  "kind": "download",
+  "name": "PDF Squeezer",
+  "description": "跨平台 PDF 压缩桌面工具，支持批量处理与压缩前后体积对比。",
+  "category": "pdf",
+  "icon": "archive",
+  "tags": ["pdf", "compress"],
+  "author": { "name": "PDF Squeezer Team", "url": "https://example.com" },
+  "license": "Proprietary",
+  "homepage": "https://example.com/pdf-squeezer",
+  "status": "stable",
+  "download": {
+    "releaseNotesUrl": "https://example.com/pdf-squeezer/changelog",
+    "platforms": [
+      {
+        "os": "windows",
+        "arch": "x64",
+        "format": "exe",
+        "url": "https://downloads.example.com/pdf-squeezer/1.0.0/PDFSqueezer-1.0.0-x64.exe",
+        "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "sizeBytes": 10485760,
+        "artifactVersion": "1.0.0",
+        "channel": "stable"
+      },
+      {
+        "os": "macos",
+        "arch": "arm64",
+        "format": "dmg",
+        "url": "https://downloads.example.com/pdf-squeezer/1.0.0/PDFSqueezer-1.0.0-arm64.dmg",
+        "sha256": "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+        "sizeBytes": 12582912,
+        "artifactVersion": "1.0.0",
+        "channel": "stable",
+        "signature": { "type": "apple-notarized", "signer": "PDF Squeezer Team" }
+      }
+    ]
+  }
+}

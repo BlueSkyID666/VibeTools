@@ -1,0 +1,18 @@
+{
+  "manifestVersion": 1,
+  "id": "hello-world",
+  "version": "1.0.0",
+  "kind": "native",
+  "name": "Hello World",
+  "description": "最小客户端工具示例：输入名字即返回问候，用于验证清单、注册表与 ToolHost 动态加载链路。",
+  "category": "developer",
+  "icon": "sparkles",
+  "tags": ["demo", "client", "hello"],
+  "author": { "name": "VibeTools Core", "github": "vibetools" },
+  "license": "MIT",
+  "status": "stable",
+  "runtime": "client",
+  "entry": "./HelloTool.tsx",
+  "permissions": [],
+  "capabilities": ["text/plain"]
+}

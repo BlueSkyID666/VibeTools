@@ -1,0 +1,18 @@
+{
+  "manifestVersion": 1,
+  "id": "photopea",
+  "version": "1.0.0",
+  "kind": "web",
+  "name": "Photopea",
+  "description": "在线图片编辑器，支持 PSD、AI、Sketch、XCF 等格式，无需安装。",
+  "category": "media",
+  "icon": "image",
+  "tags": ["photo", "psd", "editor"],
+  "author": { "name": "Photopea", "url": "https://www.photopea.com" },
+  "license": "Proprietary",
+  "status": "stable",
+  "web": {
+    "url": "https://www.photopea.com",
+    "mode": "link"
+  }
+}

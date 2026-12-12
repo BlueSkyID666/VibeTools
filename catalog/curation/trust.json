@@ -1,0 +1,18 @@
+{
+  "hello-world": {
+    "level": "official",
+    "reviewedAt": "2026-12-12",
+    "reviewer": "vibetools-core"
+  },
+  "excalidraw": {
+    "level": "verified",
+    "reviewedAt": "2026-12-12",
+    "reviewer": "curator-a"
+  },
+  "photopea": {
+    "level": "community"
+  },
+  "pdf-squeezer": {
+    "level": "community"
+  }
+}

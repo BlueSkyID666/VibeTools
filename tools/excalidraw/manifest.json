@@ -1,0 +1,18 @@
+{
+  "manifestVersion": 1,
+  "id": "excalidraw",
+  "version": "1.0.0",
+  "kind": "web",
+  "name": "Excalidraw",
+  "description": "手绘风格白板，适合快速画架构图、流程图与草图。",
+  "category": "design",
+  "icon": "pen-tool",
+  "tags": ["whiteboard", "diagram"],
+  "author": { "name": "Excalidraw", "url": "https://excalidraw.com" },
+  "license": "MIT",
+  "status": "stable",
+  "web": {
+    "url": "https://excalidraw.com",
+    "mode": "link"
+  }
+}

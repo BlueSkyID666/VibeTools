@@ -503,6 +503,7 @@ Vercel 构建执行 `manifests:check → catalog:check → gen → build` 的快
 | **ADR-011** | 信任等级只由策展数据授予 | 防作者自封、防信任注水 | 维护者工作量 |
 | **ADR-012** | 浏览器内不执行 EXE；不做应用商店运行时 | 技术边界与安全责任 | 无法满足“平台直接运行 EXE”的期待 |
 | **ADR-013** | 提交 = GitHub 协作者权限 + PR 评审，不做公开自助上传 | 只允许被授权的人上传，控制上传面与供应链风险 | 收录依赖人工授权与评审 |
+| **ADR-014** | 前端 Ant Design 6 + React 19；控制面用 Python 3.13 + FastAPI，与公共站点同仓双部署 | AntD 组件生态与中文场景成熟；FastAPI 承担清单校验、注册表生成、策展与 GitHub 集成，公共站点保持静态、请求不依赖后端 | 两套语言与部署需同时纳入 CI |
 
 ---
 
@@ -552,7 +553,7 @@ Vercel 构建执行 `manifests:check → catalog:check → gen → build` 的快
 1. 在 `src/app` 下手写工具路由。
 2. 在 `native` 工具中 import 其他工具。
 3. 新增第三方依赖（含 `devDependencies`），或绕过共享库白名单。
-4. 修改 `package.json`、`next.config.*`、`tailwind.config.*`、`tsconfig.json`、`pnpm-lock.yaml`。
+4. 修改根 `package.json`、`next.config.*`、`tsconfig.json`、`pnpm-lock.yaml` 等平台构建文件。
 5. 引入全局 CSS、reset、字体或覆盖平台 token。
 6. 直接使用 `fetch`、`localStorage`、`navigator.clipboard`、`document.body` 等宿主能力。
 7. 在客户端持有或读取密钥。
