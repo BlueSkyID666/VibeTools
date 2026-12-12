@@ -10,7 +10,7 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -110,9 +110,29 @@ function normalizeIcon(manifest, id) {
     return { type: 'url', url: icon };
   }
   if (icon.startsWith('./')) {
-    return { type: 'url', url: `/tools-assets/${id}/${icon.replace(/^\.\//, '')}` };
+    const rel = icon.replace(/^\.\//, '');
+    if (!rel.startsWith('assets/')) fail(`${id}: 本地 icon 必须位于 assets/ 下`);
+    return { type: 'url', url: `/generated/tools/${id}/${rel.replace(/^assets\//, '')}` };
   }
   return { type: 'lucide', name: icon };
+}
+
+async function copyAssets(dir, id, manifest, check) {
+  const assets = [manifest.icon, manifest.preview, ...(manifest.screenshots ?? [])]
+    .filter((value) => typeof value === 'string' && value.startsWith('./'));
+  for (const asset of assets) {
+    const rel = asset.replace(/^\.\//, '');
+    const source = path.resolve(dir, rel);
+    if (!source.startsWith(dir + path.sep)) fail(`${id}: 资产路径越出工具目录`);
+    if (!existsSync(source)) fail(`${id}: 资产不存在：${asset}`);
+    const dest = path.join(ROOT, 'public', 'generated', 'tools', id, rel.replace(/^assets\//, ''));
+    if (check) {
+      if (!existsSync(dest)) fail(`${id}: 缺少资产副本：${path.relative(ROOT, dest)}`);
+      continue;
+    }
+    await mkdir(path.dirname(dest), { recursive: true });
+    await copyFile(source, dest);
+  }
 }
 
 async function buildTool(manifestPath, trustMap, featuredSet, embedOrigins) {
@@ -214,7 +234,7 @@ async function buildTool(manifestPath, trustMap, featuredSet, embedOrigins) {
     };
   }
 
-  return { manifest, tool };
+  return { manifest, tool, dir };
 }
 
 async function loadCuration() {
@@ -247,7 +267,8 @@ async function main() {
   for (const folder of dirs) {
     const manifestPath = path.join(TOOLS_DIR, folder, 'manifest.json');
     if (!existsSync(manifestPath)) fail(`${folder}: 缺少 manifest.json`);
-    const { tool } = await buildTool(manifestPath, trustMap, featuredSet, embedOrigins);
+    const { manifest, tool, dir } = await buildTool(manifestPath, trustMap, featuredSet, embedOrigins);
+    await copyAssets(dir, tool.id, manifest, CHECK);
     if (seen.has(tool.id)) fail(`重复的工具 id：${tool.id}`);
     seen.add(tool.id);
     built.push(tool);
