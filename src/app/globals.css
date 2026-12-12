@@ -43,3 +43,9 @@ a {
     display: flex !important;
   }
 }
+
+@media (max-width: 1023px) {
+  .vt-header-search {
+    display: none !important;
+  }
+}

@@ -22,6 +22,42 @@ def test_registry_has_tools():
     assert registry["tools"], "registry 至少应包含一个工具"
 
 
+def test_get_tool():
+    response = client.get("/api/v1/tools/hello-world")
+    assert response.status_code == 200
+    assert response.json()["id"] == "hello-world"
+
+
+def test_filter_tools_by_category_and_kind():
+    response = client.get("/api/v1/tools", params={"category": "developer"})
+    assert response.status_code == 200
+    assert response.json()
+    assert all(tool["category"] == "developer" for tool in response.json())
+
+    empty = client.get("/api/v1/tools", params={"category": "does-not-exist"})
+    assert empty.json() == []
+
+
+def test_search_and_featured():
+    searched = client.get("/api/v1/tools", params={"q": "pdf"}).json()
+    assert searched
+    assert any("pdf" in tool["id"] for tool in searched)
+
+    featured = client.get("/api/v1/tools", params={"featured": "true"}).json()
+    assert featured
+    assert all(tool["featured"] for tool in featured)
+
+
+def test_categories_and_stats():
+    tools = client.get("/api/v1/tools").json()
+    categories = client.get("/api/v1/categories").json()
+    assert sum(item["count"] for item in categories) == len(tools)
+
+    stats = client.get("/api/v1/stats").json()
+    assert stats["total"] == len(tools)
+    assert sum(stats["byKind"].values()) == len(tools)
+
+
 def test_unknown_tool_returns_404():
     response = client.get("/api/v1/tools/does-not-exist")
     assert response.status_code == 404

@@ -6,7 +6,7 @@
 
 **清单驱动的工具目录：浏览器内工具、外部网站与桌面程序，一个界面发现、比较、进入。**
 
-**[🌐 线上版本](https://vibetools-liard.vercel.app)** · **控制面 API** `/api/v1/tools`、`/health`
+**[🌐 线上版本](https://vibetools-liard.vercel.app)** · **控制面 API** `/api/v1/tools`（支持 `category` / `kind` / `q` / `featured`）、`/api/v1/tools/{id}`、`/api/v1/categories`、`/api/v1/stats`、`/health`
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white)](https://react.dev)
@@ -145,8 +145,10 @@ pnpm desktop:build
 - [ ] `api` 运行时与 `/api/t/[id]` 代理（需要 server 部署形态，见 docs/01）
 - [x] `pnpm new` 脚手架、`manifests:check` / `catalog:check` / `downloads:check`
 - [x] GitHub Release 资产格式校验（`downloads:check`，不访问网络）
-- [ ] Vercel 部署（待账号、域名与部署方式确定）
-- [ ] 搜索索引、评分与评论（可选）
+- [x] Vercel 部署（Next 前端 + FastAPI 控制面，https://vibetools-liard.vercel.app）
+- [x] 站内搜索（导航栏关键词 → 目录筛选）
+- [x] 基础安全响应头（nosniff / Referrer-Policy / Permissions-Policy / frame-ancestors）
+- [ ] 评分与评论（可选）
 
 ## 🤝 参与贡献
 

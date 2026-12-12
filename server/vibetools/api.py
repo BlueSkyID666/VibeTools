@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import json
 import os
+from collections import Counter
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -54,9 +55,52 @@ def registry() -> dict[str, Any]:
     return load_registry()
 
 
+def _matches_query(tool: dict[str, Any], query: str) -> bool:
+    haystack = [
+        tool.get("id", ""),
+        tool.get("name", ""),
+        tool.get("description", ""),
+        tool.get("author", {}).get("name", ""),
+        *tool.get("tags", []),
+    ]
+    return query.lower() in " ".join(haystack).lower()
+
+
 @app.get("/api/v1/tools")
-def list_tools() -> list[dict[str, Any]]:
-    return load_registry()["tools"]
+def list_tools(
+    category: str | None = Query(default=None, description="按分类过滤，如 developer"),
+    kind: str | None = Query(default=None, description="按形态过滤：native / web / download"),
+    q: str | None = Query(default=None, description="按名称、描述、标签或作者搜索"),
+    featured: bool | None = Query(default=None, description="仅返回精选工具"),
+) -> list[dict[str, Any]]:
+    tools = load_registry()["tools"]
+    if category:
+        tools = [tool for tool in tools if tool["category"] == category]
+    if kind:
+        tools = [tool for tool in tools if tool["kind"] == kind]
+    if featured is not None:
+        tools = [tool for tool in tools if bool(tool.get("featured")) is featured]
+    if q and q.strip():
+        tools = [tool for tool in tools if _matches_query(tool, q.strip())]
+    return tools
+
+
+@app.get("/api/v1/categories")
+def list_categories() -> list[dict[str, Any]]:
+    counts = Counter(tool["category"] for tool in load_registry()["tools"])
+    return [{"id": category, "count": count} for category, count in sorted(counts.items())]
+
+
+@app.get("/api/v1/stats")
+def stats() -> dict[str, Any]:
+    tools = load_registry()["tools"]
+    return {
+        "total": len(tools),
+        "featured": sum(1 for tool in tools if tool.get("featured")),
+        "byKind": dict(Counter(tool["kind"] for tool in tools)),
+        "byTrust": dict(Counter(tool["trust"]["level"] for tool in tools)),
+        "byCategory": dict(Counter(tool["category"] for tool in tools)),
+    }
 
 
 @app.get("/api/v1/tools/{tool_id}")

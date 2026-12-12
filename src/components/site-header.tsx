@@ -1,16 +1,18 @@
 'use client';
 
 import { GithubOutlined, MenuOutlined, PlusOutlined } from '@ant-design/icons';
-import { Button, Dropdown, Flex, Layout, Space, Typography } from 'antd';
+import { Button, Dropdown, Flex, Input, Layout, Space, Typography } from 'antd';
 import type { MenuProps } from 'antd';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 const REPO_URL = 'https://github.com/xiamou7777777/VibeTools';
 
 const MOBILE_ITEMS: MenuProps['items'] = [
-  { key: 'catalog', label: <a href="/tools">工具库</a> },
-  { key: 'categories', label: <a href="/categories">分类</a> },
-  { key: 'standards', label: <a href="/standards">收录标准</a> },
+  { key: 'search', label: <Link href="/tools">搜索工具</Link> },
+  { key: 'catalog', label: <Link href="/tools">工具库</Link> },
+  { key: 'categories', label: <Link href="/categories">分类</Link> },
+  { key: 'standards', label: <Link href="/standards">收录标准</Link> },
   { type: 'divider' as const },
   {
     key: 'github',
@@ -35,6 +37,8 @@ function openExternal(url: string) {
 }
 
 export function SiteHeader() {
+  const router = useRouter();
+
   return (
     <Layout.Header
       style={{
@@ -85,13 +89,24 @@ export function SiteHeader() {
         </Link>
 
         <Space size={4} wrap className="vt-desktop-nav">
-          <Button type="text" href="/tools">
+          <Input.Search
+            className="vt-header-search"
+            placeholder="搜索工具"
+            allowClear
+            size="small"
+            onSearch={(value) => {
+              const q = value.trim();
+              router.push(q ? `/tools?q=${encodeURIComponent(q)}` : '/tools');
+            }}
+            style={{ width: 190 }}
+          />
+          <Button type="text" onClick={() => router.push('/tools')}>
             工具库
           </Button>
-          <Button type="text" href="/categories">
+          <Button type="text" onClick={() => router.push('/categories')}>
             分类
           </Button>
-          <Button type="text" href="/standards">
+          <Button type="text" onClick={() => router.push('/standards')}>
             收录标准
           </Button>
           <Button type="text" icon={<GithubOutlined />} onClick={() => openExternal(REPO_URL)}>
