@@ -3,12 +3,11 @@ import { notFound } from 'next/navigation';
 
 import { ToolDetailView } from '@/components/tool-detail';
 import { getTool, tools } from '@/lib/registry';
+import { SITE_URL } from '@/lib/site';
 
 interface ToolPageProps {
   params: Promise<{ id: string }>;
 }
-
-const SITE_URL = 'https://vibetools.dev';
 
 export function generateStaticParams() {
   return tools.map((tool) => ({ id: tool.id }));
