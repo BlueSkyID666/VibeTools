@@ -1300,13 +1300,14 @@ flowchart LR
 | 路由 | 作用 | 数据来源 | 备注 |
 |---|---|---|---|
 | `/` | 首页：精选、分类、搜索入口 | 注册表 | 静态生成 |
-| `/tools` | 目录列表 + 筛选（kind/category/trust/os） | 注册表 + 搜索索引 | 静态生成 |
+| `/tools` | 目录列表 + 筛选（q/kind/category/sort，同步 URL） | 注册表 + 搜索索引 | 静态生成 |
 | `/tools/[id]` | 详情页；`native` 直接渲染，`web`/`download` 展示启动/下载区 | 注册表 | `generateStaticParams` + `dynamicParams=false` |
 | `/go/[id]` | `web` 外链确认页 | 注册表 | 只接受 `kind=web`；其余 404 |
 | `/standards` | 收录与信任标准（三级信任、审查、下载/嵌入政策） | 静态内容 | 静态生成；头部/页脚入口 |
 | `/sitemap.xml` | 站点地图 | 注册表 | 构建期生成；包含全部工具路由 |
 | `/robots.txt` | 抓取规则 | 静态 | 构建期生成；声明 sitemap |
-| `/categories/[slug]` | 分类页 | 注册表 | 8 个固定分类 |
+| `/categories` | 分类索引 | 注册表 | 静态生成；8 个固定分类 |
+| `/categories/[slug]` | 分类页 | 注册表 | 8 个固定分类；非法 slug 404 |
 | `/api/t/[id]` | `native` `api` 代理 | 生成的 handler map | 只接受 `kind=native` 且 `runtime=api` |
 
 通用详情页结构（按顺序）：
@@ -1857,5 +1858,6 @@ Schema 管结构，本节管**跨字段、文件系统、策略与引用**。错
 | 0.2.0 | 2026-12-12 | 破坏性扩展：`kind` 三形态；`web`/`download` 分支；`screenshots`、制品与完整性；策展数据与信任；注册表 `schemaVersion` 2；native 的 `entry` 统一为 `.tsx` UI，`worker`/`server` 承载计算；提交=GitHub 协作者 + PR，下载制品走 GitHub Releases/外链 |
 | 0.2.1 | 2026-12-12 | 注册表 schema 补齐生成器实际字段：`native.worker`、`native.server`、`sourcePath`、`download.releaseNotesUrl`；与 `scripts/generate-registry.mjs` 对齐 |
 | 0.2.2 | 2026-12-12 | 路由表补 `/standards`、`/sitemap.xml`、`/robots.txt`；SEO 约定补 sitemap/robots 与 JSON-LD 类型（`SoftwareApplication`/`WebApplication`） |
+| 0.2.3 | 2026-12-12 | 补全 `/tools` 目录页、`/categories` 分类索引与 `/categories/[slug]` 分类页；筛选参数 q/kind/category/sort 同步 URL |
 
 

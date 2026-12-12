@@ -99,6 +99,17 @@ export const CATEGORY_LABELS: Record<string, string> = {
   other: '其他',
 };
 
+export const CATEGORY_DESCRIPTIONS: Record<string, string> = {
+  text: '写作、翻译、格式转换与文本处理。',
+  media: '图片、音视频与设计素材处理。',
+  pdf: 'PDF 合并、拆分、压缩与格式转换。',
+  developer: '编码、调试、数据与接口工具。',
+  design: '白板、原型、绘图与视觉创作。',
+  productivity: '日常效率、笔记、待办与自动化。',
+  security: '哈希、加密、隐私与安全检查。',
+  other: '尚未归类的实验性工具。',
+};
+
 export function categoryLabel(category: string): string {
   return CATEGORY_LABELS[category] ?? category;
 }

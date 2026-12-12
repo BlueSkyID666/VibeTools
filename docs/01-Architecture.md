@@ -593,3 +593,4 @@ Vercel 构建执行 `manifests:check → catalog:check → gen → build` 的快
 | 0.2.0 | 2026-12-12 | 破坏性修订：引入 `native`/`web`/`download` 三形态、信任分级、外链确认、下载完整性、策展数据与多形态验收；提交=GitHub 协作者 + PR，EXE 走 GitHub Releases/外链 |
 | 0.2.1 | 2026-12-12 | 桌面模式：`VIBETOOLS_DESKTOP=1` 静态导出、FastAPI 托管前端与 API、pywebview 窗口、`scripts/build-desktop.ps1` 产出单文件 exe |
 | 0.2.2 | 2026-12-12 | 平台 UX：新增 `/standards` 收录标准页、页脚、相关工具、URL 同步筛选（搜索/形态/分类/排序）、移动端导航、`sitemap.xml`/`robots.txt` 与工具页 JSON-LD |
+| 0.2.3 | 2026-12-12 | 补全 `/tools` 全部工具页、`/categories` 分类索引与 `/categories/[slug]` 分类页；导航/页脚/sitemap 接入 |

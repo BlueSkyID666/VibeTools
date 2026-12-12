@@ -8,8 +8,8 @@ import Link from 'next/link';
 const REPO_URL = 'https://github.com/xiamou7777777/VibeTools';
 
 const MOBILE_ITEMS: MenuProps['items'] = [
-  { key: 'catalog', label: <a href="/#catalog">工具库</a> },
-  { key: 'categories', label: <a href="/#categories">分类</a> },
+  { key: 'catalog', label: <a href="/tools">工具库</a> },
+  { key: 'categories', label: <a href="/categories">分类</a> },
   { key: 'standards', label: <a href="/standards">收录标准</a> },
   { type: 'divider' as const },
   {
@@ -85,10 +85,10 @@ export function SiteHeader() {
         </Link>
 
         <Space size={4} wrap className="vt-desktop-nav">
-          <Button type="text" href="/#catalog">
+          <Button type="text" href="/tools">
             工具库
           </Button>
-          <Button type="text" href="/#categories">
+          <Button type="text" href="/categories">
             分类
           </Button>
           <Button type="text" href="/standards">

@@ -13,8 +13,8 @@ const COLUMNS: Array<{
   {
     title: '产品',
     links: [
-      { label: '工具目录', href: '/#catalog' },
-      { label: '分类浏览', href: '/#categories' },
+      { label: '工具目录', href: '/tools' },
+      { label: '分类浏览', href: '/categories' },
       { label: '收录标准', href: '/standards' },
     ],
   },

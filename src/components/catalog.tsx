@@ -1,9 +1,8 @@
 'use client';
 
-import { ArrowRightOutlined, SearchOutlined } from '@ant-design/icons';
+import { SearchOutlined } from '@ant-design/icons';
 import {
   Button,
-  Card,
   Col,
   Empty,
   Flex,
@@ -22,7 +21,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { RegistryTool, ToolKind, TrustLevel } from '@/lib/registry';
 import { categoryLabel } from '@/lib/registry';
 
-import { IconBadge, KindTag, TrustTag } from './tool-visuals';
+import { ToolCard } from './tool-card';
 
 type KindFilter = 'all' | ToolKind;
 type SortKey = 'featured' | 'newest' | 'name';
@@ -66,56 +65,13 @@ function readUrlState() {
   };
 }
 
-function ToolCard({ tool }: { tool: RegistryTool }) {
-  return (
-    <Link href={tool.route} style={{ display: 'block', height: '100%' }}>
-      <Card
-        hoverable
-        style={{ height: '100%', borderRadius: 16 }}
-        styles={{ body: { padding: 22, height: '100%' } }}
-      >
-        <Flex vertical gap={16} style={{ height: '100%' }}>
-          <Flex align="flex-start" justify="space-between" gap={12}>
-            <IconBadge icon={tool.icon} />
-            <TrustTag level={tool.trust.level} />
-          </Flex>
-
-          <div>
-            <Flex align="center" gap={8} wrap>
-              <Typography.Title level={5} style={{ margin: 0 }}>
-                {tool.name}
-              </Typography.Title>
-              {tool.featured ? (
-                <Tag color="gold" style={{ marginInlineEnd: 0 }}>
-                  精选
-                </Tag>
-              ) : null}
-            </Flex>
-            <Typography.Paragraph
-              type="secondary"
-              ellipsis={{ rows: 2 }}
-              style={{ margin: '6px 0 0', minHeight: 44 }}
-            >
-              {tool.description}
-            </Typography.Paragraph>
-          </div>
-
-          <div style={{ marginTop: 'auto' }}>
-            <Flex align="center" justify="space-between" gap={8}>
-              <Flex gap={6} wrap>
-                <Tag style={{ marginInlineEnd: 0 }}>{categoryLabel(tool.category)}</Tag>
-                <KindTag kind={tool.kind} />
-              </Flex>
-              <ArrowRightOutlined style={{ color: '#2f54eb' }} />
-            </Flex>
-          </div>
-        </Flex>
-      </Card>
-    </Link>
-  );
-}
-
-export function HomeView({ tools }: { tools: RegistryTool[] }) {
+export function HomeView({
+  tools,
+  mode = 'home',
+}: {
+  tools: RegistryTool[];
+  mode?: 'home' | 'directory';
+}) {
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<KindFilter>('all');
   const [category, setCategory] = useState<string>('all');
@@ -203,30 +159,37 @@ export function HomeView({ tools }: { tools: RegistryTool[] }) {
     <>
       <section
         style={{
-          padding: '72px 24px 40px',
+          padding: mode === 'directory' ? '48px 24px 32px' : '72px 24px 40px',
           background:
             'radial-gradient(1200px 520px at 12% -10%, #dbe4ff 0%, rgba(219, 228, 255, 0) 62%), linear-gradient(180deg, #f7f9ff 0%, #f5f7fb 100%)',
         }}
       >
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
           <Tag color="blue" style={{ borderRadius: 999, paddingInline: 12 }}>
-            清单驱动 · 信任可查
+            {mode === 'directory' ? '工具目录' : '清单驱动 · 信任可查'}
           </Tag>
           <Typography.Title
             style={{
               margin: '18px 0 14px',
-              fontSize: 'clamp(34px, 5vw, 56px)',
+              fontSize: mode === 'directory' ? 'clamp(30px, 4vw, 42px)' : 'clamp(34px, 5vw, 56px)',
               lineHeight: 1.08,
               letterSpacing: '-0.03em',
             }}
           >
-            发现可信的工具，
-            <br />
-            从浏览器到桌面。
+            {mode === 'directory' ? (
+              '全部工具'
+            ) : (
+              <>
+                发现可信的工具，
+                <br />
+                从浏览器到桌面。
+              </>
+            )}
           </Typography.Title>
           <Typography.Paragraph type="secondary" style={{ fontSize: 18, maxWidth: 720 }}>
-            浏览器内原生工具、已审核的外部网站、可下载的桌面程序。每个条目都有清单、版本与信任级别，
-            收录标准写在公开仓库里。
+            {mode === 'directory'
+              ? '按关键词、形态和分类浏览全部条目；每个工具都有清单、版本与信任级别。'
+              : '浏览器内原生工具、已审核的外部网站、可下载的桌面程序。每个条目都有清单、版本与信任级别，收录标准写在公开仓库里。'}
           </Typography.Paragraph>
 
           <Flex gap={12} wrap style={{ marginTop: 26 }}>
@@ -254,6 +217,12 @@ export function HomeView({ tools }: { tools: RegistryTool[] }) {
             <Statistic title="官方 / 已验证" value={verifiedCount} suffix="个" />
             <Statistic title="浏览器内运行" value={nativeCount} suffix="个" />
           </Flex>
+
+          {mode === 'directory' ? (
+            <Link href="/categories" style={{ display: 'inline-block', marginTop: 18, color: '#2f54eb' }}>
+              按分类浏览 →
+            </Link>
+          ) : null}
         </div>
       </section>
 
