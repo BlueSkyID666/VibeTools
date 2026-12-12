@@ -27,6 +27,7 @@ import type { DownloadArtifact, RegistryTool } from '@/lib/registry';
 import { categoryLabel, formatBytes, KIND_LABELS } from '@/lib/registry';
 
 import { FavoriteButton } from './favorite-button';
+import { RecentTracker } from './recent-tracker';
 import { NativeRunner } from './native-runner';
 import { RelatedTools } from './related-tools';
 import { IconBadge, KindTag, TrustTag } from './tool-visuals';
@@ -52,6 +53,7 @@ const OS_LABELS: Record<DownloadArtifact['os'], string> = {
 export function ToolDetailView({ tool, related }: { tool: RegistryTool; related: RegistryTool[] }) {
   return (
     <div style={{ maxWidth: 1200, margin: '0 auto', padding: '28px 24px 72px' }}>
+      <RecentTracker toolId={tool.id} />
       <Breadcrumb
         style={{ marginBottom: 16 }}
         items={[

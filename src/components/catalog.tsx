@@ -20,6 +20,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 import type { RegistryTool, ToolKind, TrustLevel } from '@/lib/registry';
 import { categoryLabel } from '@/lib/registry';
+import { useRecent } from '@/lib/use-recent';
 
 import { ToolCard } from './tool-card';
 
@@ -137,6 +138,15 @@ export function HomeView({
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .slice(0, 16);
   }, [tools]);
+
+  const { ids: recentIds } = useRecent();
+  const recentTools = useMemo(
+    () =>
+      recentIds
+        .map((id) => tools.find((tool) => tool.id === id))
+        .filter((tool): tool is RegistryTool => Boolean(tool)),
+    [recentIds, tools],
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -282,6 +292,24 @@ export function HomeView({
               </Tag.CheckableTag>
             ))}
           </Flex>
+        </section>
+      ) : null}
+
+      {recentTools.length > 0 ? (
+        <section id="recent" style={{ maxWidth: 1200, margin: '0 auto', padding: '24px 24px 0' }}>
+          <Flex align="baseline" justify="space-between" gap={12} wrap>
+            <Typography.Title level={4} style={{ margin: 0 }}>
+              最近浏览
+            </Typography.Title>
+            <Typography.Text type="secondary">只保存在本机</Typography.Text>
+          </Flex>
+          <Row gutter={[18, 18]} style={{ marginTop: 12 }}>
+            {recentTools.slice(0, 3).map((tool) => (
+              <Col key={tool.id} xs={24} sm={12} lg={8}>
+                <ToolCard tool={tool} />
+              </Col>
+            ))}
+          </Row>
         </section>
       ) : null}
 

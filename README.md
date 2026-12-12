@@ -151,6 +151,7 @@ pnpm desktop:build
 - [x] 基础安全响应头（nosniff / Referrer-Policy / Permissions-Policy / frame-ancestors）
 - [x] 本地收藏与 `/favorites` 收藏页（localStorage，无后端）
 - [x] 标签筛选与详情页标签跳转
+- [x] 最近浏览（localStorage，首页展示最近 3 个）
 - [x] 更多浏览器内工具：JSON 格式化、Base64 编解码
 - [ ] 评分与评论（可选）
 
