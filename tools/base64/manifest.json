@@ -1,0 +1,18 @@
+{
+  "manifestVersion": 1,
+  "id": "base64",
+  "version": "1.0.0",
+  "kind": "native",
+  "name": "Base64 编解码",
+  "description": "在浏览器内对 UTF-8 文本做 Base64 编码或解码，支持中文与 emoji，不上传内容。",
+  "category": "developer",
+  "icon": "binary",
+  "tags": ["base64", "encoding", "developer", "client"],
+  "author": { "name": "VibeTools Core", "github": "vibetools" },
+  "license": "MIT",
+  "status": "stable",
+  "runtime": "client",
+  "entry": "./Base64Tool.tsx",
+  "permissions": [],
+  "capabilities": ["text/plain"]
+}

@@ -3,8 +3,47 @@
   "schemaVersion": 2,
   "generatedBy": "scripts/generate-registry.mjs",
   "platformVersion": "1.0.0",
-  "inputDigest": "67cdcbf74c07efd5a962c52e45f27c2d33bf6c5de8ee92eedd26af0da2a811c8",
+  "inputDigest": "6b309f48c3d93393205103c9a6be0945e4144d34cf605845cf3912e034215809",
   "tools": [
+    {
+      "id": "base64",
+      "version": "1.0.0",
+      "kind": "native",
+      "name": "Base64 编解码",
+      "description": "在浏览器内对 UTF-8 文本做 Base64 编码或解码，支持中文与 emoji，不上传内容。",
+      "category": "developer",
+      "icon": {
+        "type": "lucide",
+        "name": "binary"
+      },
+      "tags": [
+        "base64",
+        "encoding",
+        "developer",
+        "client"
+      ],
+      "author": {
+        "name": "VibeTools Core",
+        "github": "vibetools"
+      },
+      "license": "MIT",
+      "status": "stable",
+      "route": "/tools/base64",
+      "trust": {
+        "level": "community"
+      },
+      "featured": false,
+      "sourceHash": "5d29d5d2a268b1e590740e9f5c3bc5f07834782596e67a1d48e588441181f964",
+      "sourcePath": "tools/base64",
+      "native": {
+        "runtime": "client",
+        "entry": "./Base64Tool.tsx",
+        "permissions": [],
+        "capabilities": [
+          "text/plain"
+        ]
+      }
+    },
     {
       "id": "excalidraw",
       "version": "1.0.0",
@@ -76,6 +115,45 @@
       "native": {
         "runtime": "client",
         "entry": "./HelloTool.tsx",
+        "permissions": [],
+        "capabilities": [
+          "text/plain"
+        ]
+      }
+    },
+    {
+      "id": "json-formatter",
+      "version": "1.0.0",
+      "kind": "native",
+      "name": "JSON 格式化",
+      "description": "在浏览器内格式化、压缩与校验 JSON，全程不发起网络请求，适合排查接口返回和配置文件。",
+      "category": "developer",
+      "icon": {
+        "type": "lucide",
+        "name": "braces"
+      },
+      "tags": [
+        "json",
+        "developer",
+        "formatter",
+        "client"
+      ],
+      "author": {
+        "name": "VibeTools Core",
+        "github": "vibetools"
+      },
+      "license": "MIT",
+      "status": "stable",
+      "route": "/tools/json-formatter",
+      "trust": {
+        "level": "community"
+      },
+      "featured": false,
+      "sourceHash": "e777b217d20c42fd3ad3aece2c9e9f6af5a286847977050d6f1f25f257614af8",
+      "sourcePath": "tools/json-formatter",
+      "native": {
+        "runtime": "client",
+        "entry": "./JsonFormatter.tsx",
         "permissions": [],
         "capabilities": [
           "text/plain"

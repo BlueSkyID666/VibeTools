@@ -3,6 +3,8 @@
 import { Tag } from 'antd';
 import {
   Archive,
+  Binary,
+  Braces,
   Cpu,
   FileType2,
   Image as ImageIcon,
@@ -22,6 +24,8 @@ const ICONS: Record<string, LucideIcon> = {
   archive: Archive,
   image: ImageIcon,
   cpu: Cpu,
+  braces: Braces,
+  binary: Binary,
 };
 
 const TRUST_COLORS: Record<TrustLevel, string> = {

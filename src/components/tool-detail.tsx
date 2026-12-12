@@ -371,9 +371,9 @@ function MetaCard({ tool }: { tool: RegistryTool }) {
       {tool.tags?.length ? (
         <Flex gap={6} wrap style={{ marginTop: 14 }}>
           {tool.tags.map((tag) => (
-            <Tag key={tag} style={{ marginInlineEnd: 0 }}>
-              {tag}
-            </Tag>
+            <Link key={tag} href={`/tools?tag=${encodeURIComponent(tag)}`}>
+              <Tag style={{ marginInlineEnd: 0, cursor: 'pointer' }}>{tag}</Tag>
+            </Link>
           ))}
         </Flex>
       ) : null}

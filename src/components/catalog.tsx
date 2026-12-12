@@ -50,7 +50,13 @@ const SORT_VALUES: SortKey[] = ['featured', 'newest', 'name'];
 
 function readUrlState() {
   if (typeof window === 'undefined') {
-    return { query: '', kind: 'all' as KindFilter, category: 'all', sort: 'featured' as SortKey };
+    return {
+      query: '',
+      kind: 'all' as KindFilter,
+      category: 'all',
+      tag: '',
+      sort: 'featured' as SortKey,
+    };
   }
 
   const params = new URLSearchParams(window.location.search);
@@ -61,6 +67,7 @@ function readUrlState() {
     query: params.get('q') ?? '',
     kind: KIND_VALUES.includes(kindParam as KindFilter) ? (kindParam as KindFilter) : 'all',
     category: params.get('category') ?? 'all',
+    tag: params.get('tag') ?? '',
     sort: SORT_VALUES.includes(sortParam as SortKey) ? (sortParam as SortKey) : 'featured',
   };
 }
@@ -75,6 +82,7 @@ export function HomeView({
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<KindFilter>('all');
   const [category, setCategory] = useState<string>('all');
+  const [tag, setTag] = useState('');
   const [sort, setSort] = useState<SortKey>('featured');
   const [urlReady, setUrlReady] = useState(false);
 
@@ -83,6 +91,7 @@ export function HomeView({
     setQuery(state.query);
     setKind(state.kind);
     setCategory(state.category);
+    setTag(state.tag);
     setSort(state.sort);
     setUrlReady(true);
   }, []);
@@ -95,12 +104,13 @@ export function HomeView({
     if (trimmed) params.set('q', trimmed);
     if (kind !== 'all') params.set('kind', kind);
     if (category !== 'all') params.set('category', category);
+    if (tag) params.set('tag', tag);
     if (sort !== 'featured') params.set('sort', sort);
 
     const search = params.toString();
     const next = `${window.location.pathname}${search ? `?${search}` : ''}`;
     window.history.replaceState(null, '', next);
-  }, [query, kind, category, sort, urlReady]);
+  }, [query, kind, category, tag, sort, urlReady]);
 
   const categoryOptions = useMemo(() => {
     const counts = new Map<string, number>();
@@ -116,18 +126,31 @@ export function HomeView({
     ];
   }, [tools]);
 
+  const tagOptions = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const tool of tools) {
+      for (const item of tool.tags ?? []) {
+        counts.set(item, (counts.get(item) ?? 0) + 1);
+      }
+    }
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 16);
+  }, [tools]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return tools.filter((tool) => {
       if (kind !== 'all' && tool.kind !== kind) return false;
       if (category !== 'all' && tool.category !== category) return false;
+      if (tag && !(tool.tags ?? []).includes(tag)) return false;
       if (!q) return true;
       return [tool.name, tool.description, tool.author.name, ...(tool.tags ?? [])]
         .join(' ')
         .toLowerCase()
         .includes(q);
     });
-  }, [tools, kind, category, query]);
+  }, [tools, kind, category, tag, query]);
 
   const visible = useMemo(() => {
     const collator = new Intl.Collator('zh-CN');
@@ -143,12 +166,14 @@ export function HomeView({
     });
   }, [filtered, sort]);
 
-  const hasFilters = query.trim() !== '' || kind !== 'all' || category !== 'all' || sort !== 'featured';
+  const hasFilters =
+    query.trim() !== '' || kind !== 'all' || category !== 'all' || tag !== '' || sort !== 'featured';
 
   const resetFilters = () => {
     setQuery('');
     setKind('all');
     setCategory('all');
+    setTag('');
     setSort('featured');
   };
 
@@ -237,6 +262,28 @@ export function HomeView({
           />
         </div>
       </section>
+
+      {tagOptions.length > 0 ? (
+        <section style={{ maxWidth: 1200, margin: '0 auto', padding: '12px 24px 0' }}>
+          <Flex align="center" gap={6} wrap>
+            <Typography.Text type="secondary" style={{ marginRight: 4 }}>
+              标签
+            </Typography.Text>
+            <Tag.CheckableTag checked={tag === ''} onChange={() => setTag('')}>
+              全部
+            </Tag.CheckableTag>
+            {tagOptions.map(([value, count]) => (
+              <Tag.CheckableTag
+                key={value}
+                checked={tag === value}
+                onChange={() => setTag(tag === value ? '' : value)}
+              >
+                {value} {count}
+              </Tag.CheckableTag>
+            ))}
+          </Flex>
+        </section>
+      ) : null}
 
       <section id="catalog" style={{ maxWidth: 1200, margin: '0 auto', padding: '28px 24px 80px' }}>
         <Flex align="center" justify="space-between" gap={12} wrap style={{ marginBottom: 18 }}>

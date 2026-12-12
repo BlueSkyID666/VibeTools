@@ -1300,7 +1300,7 @@ flowchart LR
 | 路由 | 作用 | 数据来源 | 备注 |
 |---|---|---|---|
 | `/` | 首页：精选、分类、搜索入口 | 注册表 | 静态生成 |
-| `/tools` | 目录列表 + 筛选（q/kind/category/sort，同步 URL） | 注册表 + 搜索索引 | 静态生成 |
+| `/tools` | 目录列表 + 筛选（q/kind/category/tag/sort，同步 URL） | 注册表 + 搜索索引 | 静态生成 |
 | `/tools/[id]` | 详情页；`native` 直接渲染，`web`/`download` 展示启动/下载区 | 注册表 | `generateStaticParams` + `dynamicParams=false` |
 | `/go/[id]` | `web` 外链确认页 | 注册表 | 只接受 `kind=web`；其余 404 |
 | `/standards` | 收录与信任标准（三级信任、审查、下载/嵌入政策） | 静态内容 | 静态生成；头部/页脚入口 |
@@ -1860,5 +1860,6 @@ Schema 管结构，本节管**跨字段、文件系统、策略与引用**。错
 | 0.2.1 | 2026-12-12 | 注册表 schema 补齐生成器实际字段：`native.worker`、`native.server`、`sourcePath`、`download.releaseNotesUrl`；与 `scripts/generate-registry.mjs` 对齐 |
 | 0.2.2 | 2026-12-12 | 路由表补 `/standards`、`/sitemap.xml`、`/robots.txt`；SEO 约定补 sitemap/robots 与 JSON-LD 类型（`SoftwareApplication`/`WebApplication`） |
 | 0.2.3 | 2026-12-12 | 补全 `/tools` 目录页、`/categories` 分类索引与 `/categories/[slug]` 分类页；筛选参数 q/kind/category/sort 同步 URL |
+| 0.2.4 | 2026-12-12 | 目录新增标签筛选（`tag` 参数，详情页标签可点击回目录）；新增 `json-formatter`、`base64` 浏览器内工具示例 |
 
 

@@ -4,6 +4,8 @@ import type { ComponentType } from 'react';
 import type { ToolProps } from '@/lib/tool-runtime';
 
 export const toolLoaders: Record<string, () => Promise<{ default: ComponentType<ToolProps> }>> = {
+  'base64': () => import('@tools/base64/Base64Tool'),
   'hello-world': () => import('@tools/hello-world/HelloTool'),
+  'json-formatter': () => import('@tools/json-formatter/JsonFormatter'),
   'word-count': () => import('@tools/word-count/src/WordCountTool'),
 };
