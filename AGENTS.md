@@ -15,3 +15,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## VibeTools 项目约定
+
+- 分支：`dev-x` 是默认集成分支（执行代理的修改提交到这里）；`dev-l` 是另一位协作开发者；`main` 是发布分支，只有用户明确要求时才合并或推送。
+- 修改前先 `git pull --rebase --autostash origin dev-x`；改完必须跑 `pnpm gen:check`、`pnpm typecheck`、`pnpm test`、`pnpm build`（桌面改动加 `VIBETOOLS_DESKTOP=1 pnpm build`）。
+- 清单是唯一事实源：结构契约在 `public/schemas/*.schema.json`，必须与 `docs/02-Manifest-Spec.md` 同步（`pnpm test` 会检查）。
+- 改过 `tools/`、`catalog/curation/` 或生成器后运行 `pnpm gen` 并提交生成物。
+- 工具之间不得互相 import，不得为单个工具新增第三方依赖；只允许 `react`、`antd`、`@ant-design/icons`、`lucide-react` 与平台白名单。
+- 不提交 `dist/`、`out/`、`.next/`、`.venv*`、密钥或二进制文件。

@@ -1,0 +1,731 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vibetools.dev/schemas/tool-manifest.schema.json",
+  "title": "VibeTools Tool Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "patternProperties": {
+    "^x-[A-Za-z0-9_-]+$": {}
+  },
+  "required": [
+    "manifestVersion",
+    "id",
+    "version",
+    "kind",
+    "name",
+    "description",
+    "category",
+    "icon",
+    "author"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    },
+    "manifestVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 3,
+      "maxLength": 40
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "kind": {
+      "enum": [
+        "native",
+        "web",
+        "download"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^\\S(?:.*\\S)?$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "category": {
+      "enum": [
+        "text",
+        "media",
+        "pdf",
+        "developer",
+        "design",
+        "productivity",
+        "security",
+        "other"
+      ]
+    },
+    "icon": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 40
+        },
+        {
+          "type": "string",
+          "pattern": "^\\./assets/[A-Za-z0-9._-]+\\.(svg|png|webp)$",
+          "maxLength": 120
+        }
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:[ -][a-z0-9]+)*$",
+        "maxLength": 24
+      }
+    },
+    "preview": {
+      "type": "string",
+      "pattern": "^\\./assets/[A-Za-z0-9._-]+\\.(png|jpg|jpeg|webp)$",
+      "maxLength": 120
+    },
+    "screenshots": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "pattern": "^\\./assets/[A-Za-z0-9._-]+\\.(png|jpg|jpeg|webp)$",
+        "maxLength": 120
+      }
+    },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 300
+        },
+        "github": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+        }
+      }
+    },
+    "license": {
+      "enum": [
+        "MIT",
+        "Apache-2.0",
+        "GPL-2.0",
+        "GPL-3.0",
+        "AGPL-3.0",
+        "LGPL-3.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "MPL-2.0",
+        "ISC",
+        "Unlicense",
+        "CC0-1.0",
+        "CC-BY-4.0",
+        "CC-BY-SA-4.0",
+        "Proprietary",
+        "Other"
+      ]
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^\\s]+$",
+      "maxLength": 300
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^\\s]+$",
+      "maxLength": 300
+    },
+    "engines": {
+      "type": "string",
+      "pattern": "^[~^]?\\d+\\.\\d+(?:\\.\\d+)?$"
+    },
+    "status": {
+      "enum": [
+        "stable",
+        "beta",
+        "deprecated"
+      ]
+    },
+    "deprecated": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "since",
+        "reason"
+      ],
+      "properties": {
+        "since": {
+          "type": "string",
+          "format": "date"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 200
+        },
+        "replacement": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 40
+        }
+      }
+    },
+    "i18n": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "defaultLocale",
+        "locales"
+      ],
+      "properties": {
+        "defaultLocale": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "locales": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 20
+          }
+        }
+      }
+    },
+    "runtime": {
+      "enum": [
+        "client",
+        "wasm",
+        "api"
+      ]
+    },
+    "entry": {
+      "type": "string",
+      "pattern": "^\\./(?!assets/)[A-Za-z0-9._/-]+\\.tsx$",
+      "maxLength": 120
+    },
+    "worker": {
+      "type": "string",
+      "pattern": "^\\./(?!assets/)[A-Za-z0-9._/-]+\\.ts$",
+      "maxLength": 120
+    },
+    "server": {
+      "type": "string",
+      "pattern": "^\\./(?!assets/)[A-Za-z0-9._/-]+\\.ts$",
+      "maxLength": 120
+    },
+    "permissions": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "clipboard-read",
+          "clipboard-write",
+          "file-read",
+          "file-write",
+          "notifications",
+          "camera",
+          "microphone",
+          "geolocation",
+          "storage",
+          "network"
+        ]
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origins"
+      ],
+      "properties": {
+        "origins": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://[^/\\s]+$",
+            "maxLength": 200
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "text/plain",
+          "text/csv",
+          "text/markdown",
+          "application/json",
+          "application/pdf",
+          "image/png",
+          "image/jpeg",
+          "image/webp",
+          "image/svg+xml",
+          "application/zip"
+        ]
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "clientKb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        },
+        "assetKb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20480
+        }
+      }
+    },
+    "web": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "mode"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 2048
+        },
+        "mode": {
+          "enum": [
+            "link",
+            "embed"
+          ]
+        }
+      }
+    },
+    "download": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platforms"
+      ],
+      "properties": {
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        },
+        "releaseNotesUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 2048
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "native"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "runtime",
+          "entry",
+          "license"
+        ],
+        "properties": {
+          "web": false,
+          "download": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "web"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "web"
+        ],
+        "properties": {
+          "runtime": false,
+          "entry": false,
+          "worker": false,
+          "server": false,
+          "permissions": false,
+          "network": false,
+          "capabilities": false,
+          "budget": false,
+          "download": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "download"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "download"
+        ],
+        "properties": {
+          "runtime": false,
+          "entry": false,
+          "worker": false,
+          "server": false,
+          "permissions": false,
+          "network": false,
+          "capabilities": false,
+          "budget": false,
+          "web": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "runtime": {
+            "const": "client"
+          }
+        },
+        "required": [
+          "runtime"
+        ]
+      },
+      "then": {
+        "properties": {
+          "worker": false,
+          "server": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "runtime": {
+            "const": "wasm"
+          }
+        },
+        "required": [
+          "runtime"
+        ]
+      },
+      "then": {
+        "required": [
+          "worker"
+        ],
+        "properties": {
+          "server": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "runtime": {
+            "const": "api"
+          }
+        },
+        "required": [
+          "runtime"
+        ]
+      },
+      "then": {
+        "required": [
+          "server"
+        ],
+        "properties": {
+          "worker": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "deprecated"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "deprecated"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "stable",
+              "beta"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "deprecated": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "permissions": {
+            "contains": {
+              "const": "network"
+            }
+          }
+        },
+        "required": [
+          "permissions"
+        ]
+      },
+      "then": {
+        "required": [
+          "network"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "network"
+        ]
+      },
+      "then": {
+        "required": [
+          "permissions"
+        ],
+        "properties": {
+          "permissions": {
+            "contains": {
+              "const": "network"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os",
+        "arch",
+        "format",
+        "url",
+        "sha256",
+        "sizeBytes",
+        "artifactVersion"
+      ],
+      "properties": {
+        "os": {
+          "enum": [
+            "windows",
+            "macos",
+            "linux"
+          ]
+        },
+        "arch": {
+          "enum": [
+            "x64",
+            "arm64",
+            "universal"
+          ]
+        },
+        "format": {
+          "enum": [
+            "exe",
+            "msi",
+            "dmg",
+            "pkg",
+            "zip",
+            "appimage",
+            "deb",
+            "rpm"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 2048
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 2147483648
+        },
+        "artifactVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+        },
+        "channel": {
+          "enum": [
+            "stable",
+            "beta"
+          ],
+          "default": "stable"
+        },
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "authenticode",
+                "apple-notarized",
+                "gpg",
+                "minisign"
+              ]
+            },
+            "signer": {
+              "type": "string",
+              "maxLength": 120
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "enum": [
+                  "exe",
+                  "msi"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "os": {
+                "const": "windows"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "enum": [
+                  "dmg",
+                  "pkg"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "os": {
+                "const": "macos"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "enum": [
+                  "appimage",
+                  "deb",
+                  "rpm"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "os": {
+                "const": "linux"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

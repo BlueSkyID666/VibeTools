@@ -9,10 +9,13 @@
  * Zero runtime dependencies. `--check` fails when generated output drifts.
  */
 import { createHash } from 'node:crypto';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOOLS_DIR = path.join(ROOT, 'tools');
@@ -22,7 +25,15 @@ const OUT_LOADERS = path.join(ROOT, 'src', 'generated', 'tool-loaders.tsx');
 const CHECK = process.argv.includes('--check');
 
 const GENERATED_BY = 'scripts/generate-registry.mjs';
+const SCHEMA_DIR = path.join(ROOT, 'public', 'schemas');
+const MANIFEST_SCHEMA_PATH = path.join(SCHEMA_DIR, 'tool-manifest.schema.json');
+const REGISTRY_SCHEMA_PATH = path.join(SCHEMA_DIR, 'tools-registry.schema.json');
 const SCHEMA_URL = 'https://vibetools.dev/schemas/tools-registry.schema.json';
+
+const ajv = new Ajv2020({ allErrors: true, strict: false });
+addFormats(ajv);
+const validateManifest = ajv.compile(JSON.parse(readFileSync(MANIFEST_SCHEMA_PATH, 'utf8')));
+const validateRegistry = ajv.compile(JSON.parse(readFileSync(REGISTRY_SCHEMA_PATH, 'utf8')));
 
 const CATEGORIES = new Set([
   'text', 'media', 'pdf', 'developer', 'design', 'productivity', 'security', 'other',
@@ -46,6 +57,15 @@ function sha256(value) {
   return createHash('sha256').update(value).digest('hex');
 }
 
+const byCodeUnit = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+function schemaErrors(errors) {
+  return (errors ?? [])
+    .slice(0, 8)
+    .map((error) => `${error.instancePath || '/'} ${error.message}`)
+    .join('；');
+}
+
 async function readJson(file) {
   return JSON.parse(await readFile(file, 'utf8'));
 }
@@ -53,7 +73,7 @@ async function readJson(file) {
 async function listFiles(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   const files = [];
-  for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+  for (const entry of entries.sort((a, b) => byCodeUnit(a.name, b.name))) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       files.push(...(await listFiles(full)));
@@ -66,7 +86,8 @@ async function listFiles(dir) {
 
 async function hashToolDir(dir) {
   const files = (await listFiles(dir)).sort((a, b) =>
-    path.relative(dir, a).split(path.sep).join('/').localeCompare(
+    byCodeUnit(
+      path.relative(dir, a).split(path.sep).join('/'),
       path.relative(dir, b).split(path.sep).join('/'),
     ),
   );
@@ -136,9 +157,12 @@ async function copyAssets(dir, id, manifest, check) {
 }
 
 async function buildTool(manifestPath, trustMap, featuredSet, embedOrigins) {
-  const manifest = await readJson(manifestPath);
   const dir = path.dirname(manifestPath);
   const folderId = path.basename(dir);
+  const manifest = await readJson(manifestPath);
+  if (!validateManifest(manifest)) {
+    fail(`${folderId}: 清单不符合 Schema：${schemaErrors(validateManifest.errors)}`);
+  }
 
   if (manifest.manifestVersion !== 1) fail(`${folderId}: manifestVersion 必须为 1`);
   if (!ID_RE.test(manifest.id ?? '')) fail(`${folderId}: id 不合法`);
@@ -247,6 +271,17 @@ async function loadCuration() {
   const embed = existsSync(path.join(CURATION_DIR, 'embed-allowlist.json'))
     ? await readJson(path.join(CURATION_DIR, 'embed-allowlist.json'))
     : { origins: [] };
+  for (const origin of embed.origins ?? []) {
+    let parsed;
+    try {
+      parsed = new URL(origin);
+    } catch {
+      fail(`embed-allowlist 非法 origin：${origin}`);
+    }
+    if (parsed.protocol !== 'https:' || parsed.origin !== origin) {
+      fail(`embed-allowlist origin 必须是规范的 https origin：${origin}`);
+    }
+  }
   return {
     trustMap,
     featuredSet: new Set(featured),
@@ -274,7 +309,14 @@ async function main() {
     built.push(tool);
   }
 
-  const sorted = built.sort((a, b) => a.id.localeCompare(b.id));
+  for (const id of Object.keys(trustMap)) {
+    if (!seen.has(id)) fail(`catalog/curation/trust.json 引用了不存在的工具：${id}`);
+  }
+  for (const id of featuredSet) {
+    if (!seen.has(id)) fail(`catalog/curation/featured.json 引用了不存在的工具：${id}`);
+  }
+
+  const sorted = built.sort((a, b) => byCodeUnit(a.id, b.id));
   const inputDigest = sha256(
     sorted.map((tool) => `${tool.id}:${tool.sourceHash}\n`).join(''),
   );
@@ -287,6 +329,10 @@ async function main() {
     inputDigest,
     tools: sorted,
   };
+
+  if (!validateRegistry(registry)) {
+    fail(`registry 不符合 Schema：${schemaErrors(validateRegistry.errors)}`);
+  }
 
   const loaders = sorted.filter((tool) => tool.kind === 'native');
   const loaderLines = loaders.map((tool) => {

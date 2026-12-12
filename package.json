@@ -2,14 +2,16 @@
   "name": "vibetools",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "test": "node --test \"scripts/tests/*.test.mjs\"",
     "gen": "node scripts/generate-registry.mjs",
     "gen:check": "node scripts/generate-registry.mjs --check",
-    "verify": "node scripts/generate-registry.mjs --check && tsc --noEmit && next build",
+    "verify": "node scripts/generate-registry.mjs --check && tsc --noEmit && node --test \"scripts/tests/*.test.mjs\" && next build",
     "desktop:build": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-desktop.ps1"
   },
   "dependencies": {
@@ -25,6 +27,8 @@
     "@types/node": "^24.10.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "^19.3.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
     "typescript": "^5.9.3"
   }
 }

@@ -1,0 +1,6 @@
+# 默认维护者（账号变化时同步修改）
+* @xiamou7777777
+
+# 信任、精选、嵌入白名单与契约只能由维护者修改
+/catalog/curation/ @xiamou7777777
+/public/schemas/ @xiamou7777777

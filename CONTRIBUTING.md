@@ -14,7 +14,8 @@
 pnpm install
 pnpm dev          # http://localhost:3000
 pnpm gen          # 改过 tools/ 或 catalog/ 后重新生成
-pnpm verify       # gen:check + tsc + next build
+pnpm test         # Schema 一致性 + 清单/注册表校验
+pnpm verify       # gen:check + tsc + test + next build
 ```
 
 ## 🧩 新增一个工具
@@ -95,11 +96,13 @@ pnpm gen
 
 这些文件 **必须与清单一起提交**。CI 的 `pnpm gen:check` 会做漂移检查；手改生成物会在评审中被要求回退。
 
+结构契约以 `public/schemas/tool-manifest.schema.json` 与 `public/schemas/tools-registry.schema.json` 为准：生成器会先用 Ajv 做 Schema 校验，再做语义检查；`pnpm test` 还会校验这两份 Schema 与 `docs/02` 中的定义一致。改契约时三处一起改。
+
 ## ✅ PR 前检查清单
 
 - [ ] `manifest.json` 能通过 [规范](docs/02-Manifest-Spec.md) 的 Schema 与语义规则
 - [ ] `pnpm gen` 已运行，生成物已提交
-- [ ] `pnpm verify` 通过
+- [ ] `pnpm test` 与 `pnpm verify` 通过
 - [ ] `id` 全局唯一、`version` 是 semver、`description` 能让人一眼看懂
 - [ ] `web.url` / `download.url` 是 HTTPS，下载项带 64 位 SHA-256 与 `sizeBytes`
 - [ ] 没有提交二进制、密钥、个人数据或 `node_modules`
@@ -107,7 +110,8 @@ pnpm gen
 
 ## 🔀 分支与提交
 
-- 从 `main` 切分支：`feat/tool-<id>`、`fix/<topic>`、`docs/<topic>`。
+- 日常开发在 `dev-x`（维护者）或 `dev-l`（协作开发者）；功能分支从对应集成分支切出，PR 合回该分支。
+- `main` 是发布分支，只由维护者在发布时合并；不要直接向 `main` 推送。
 - 提交信息建议使用 Conventional Commits：
   - `feat(tools): add <id>`
   - `fix(catalog): correct download sha256`
@@ -117,7 +121,7 @@ pnpm gen
 ## 👀 评审与信任
 
 - `native` 工具至少 2 名评审者；`web` / `download` 至少 1 名评审者 + 1 名策展评审。
-- 所有变更走 PR，`main` 受保护，CI 全绿才可合并。
+- 所有变更走 PR，集成分支与 `main` 受保护，CI 全绿才可合并。
 - `trust`、`featured`、`embed-allowlist` 由维护者通过 `CODEOWNERS` 独占修改；**写权限不等于信任等级**。
 - 外部贡献者没有写权限时，走 fork + PR。
 

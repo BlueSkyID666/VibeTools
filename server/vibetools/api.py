@@ -59,6 +59,16 @@ def get_tool(tool_id: str) -> dict[str, Any]:
     raise HTTPException(status_code=404, detail="工具不存在")
 
 
+@app.api_route(
+    "/api/{path:path}",
+    methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+)
+def api_not_found(path: str) -> None:
+    """未知 API 路径统一返回 JSON 404，避免落入前端静态托管。"""
+    raise HTTPException(status_code=404, detail=f"接口不存在：/{path}")
+
+
+
 def mount_frontend() -> bool:
     """桌面发行版：由同一进程托管 Next 静态导出。"""
     index = FRONTEND_DIR / "index.html"

@@ -1,0 +1,600 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vibetools.dev/schemas/tools-registry.schema.json",
+  "title": "VibeTools Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generatedBy",
+    "platformVersion",
+    "inputDigest",
+    "tools"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    },
+    "schemaVersion": {
+      "const": 2
+    },
+    "generatedBy": {
+      "const": "scripts/generate-registry.mjs"
+    },
+    "platformVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "inputDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tool"
+      }
+    }
+  },
+  "$defs": {
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "kind",
+        "name",
+        "description",
+        "category",
+        "icon",
+        "author",
+        "route",
+        "trust",
+        "featured",
+        "sourceHash"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "native",
+            "web",
+            "download"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "lucide",
+                "url"
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "lucide"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "then": {
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "url": false
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "url"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "then": {
+                "required": [
+                  "url"
+                ],
+                "properties": {
+                  "name": false
+                }
+              }
+            }
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "preview": {
+          "type": "string"
+        },
+        "screenshots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "author": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "github": {
+              "type": "string"
+            }
+          }
+        },
+        "license": {
+          "type": "string"
+        },
+        "homepage": {
+          "type": "string"
+        },
+        "repository": {
+          "type": "string"
+        },
+        "engines": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "stable",
+            "beta",
+            "deprecated"
+          ]
+        },
+        "deprecated": {
+          "type": "object"
+        },
+        "route": {
+          "type": "string",
+          "pattern": "^/tools/[a-z0-9-]+$"
+        },
+        "trust": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "level"
+          ],
+          "properties": {
+            "level": {
+              "enum": [
+                "official",
+                "verified",
+                "community"
+              ]
+            },
+            "reviewedAt": {
+              "type": "string",
+              "format": "date"
+            },
+            "reviewer": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "level": {
+                    "enum": [
+                      "official",
+                      "verified"
+                    ]
+                  }
+                },
+                "required": [
+                  "level"
+                ]
+              },
+              "then": {
+                "required": [
+                  "reviewedAt",
+                  "reviewer"
+                ]
+              }
+            }
+          ]
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "sourceHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourcePath": {
+          "type": "string"
+        },
+        "native": {
+          "$ref": "#/$defs/native"
+        },
+        "web": {
+          "$ref": "#/$defs/web"
+        },
+        "download": {
+          "$ref": "#/$defs/download"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "native"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "native"
+            ],
+            "properties": {
+              "web": false,
+              "download": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "web"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "web"
+            ],
+            "properties": {
+              "native": false,
+              "download": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "download"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "download"
+            ],
+            "properties": {
+              "native": false,
+              "web": false
+            }
+          }
+        }
+      ]
+    },
+    "native": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime",
+        "entry",
+        "permissions",
+        "capabilities"
+      ],
+      "properties": {
+        "runtime": {
+          "enum": [
+            "client",
+            "wasm",
+            "api"
+          ]
+        },
+        "entry": {
+          "type": "string"
+        },
+        "worker": {
+          "type": "string"
+        },
+        "server": {
+          "type": "string"
+        },
+        "apiBase": {
+          "type": "string",
+          "pattern": "^/api/t/[a-z0-9-]+$"
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "clientKb": {
+              "type": "integer"
+            },
+            "assetKb": {
+              "type": "integer"
+            }
+          }
+        },
+        "network": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "origins"
+          ],
+          "properties": {
+            "origins": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "runtime": {
+                "const": "api"
+              }
+            },
+            "required": [
+              "runtime"
+            ]
+          },
+          "then": {
+            "required": [
+              "apiBase"
+            ],
+            "properties": {
+              "budget": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "runtime": {
+                "enum": [
+                  "client",
+                  "wasm"
+                ]
+              }
+            },
+            "required": [
+              "runtime"
+            ]
+          },
+          "then": {
+            "properties": {
+              "apiBase": false
+            }
+          }
+        }
+      ]
+    },
+    "web": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "mode",
+        "embedAllowed",
+        "launchPath"
+      ],
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "link",
+            "embed"
+          ]
+        },
+        "embedAllowed": {
+          "type": "boolean"
+        },
+        "launchPath": {
+          "type": "string",
+          "pattern": "^/go/[a-z0-9-]+$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "embed"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "embedAllowed": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "download": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platforms"
+      ],
+      "properties": {
+        "releaseNotesUrl": {
+          "type": "string"
+        },
+        "platforms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os",
+        "arch",
+        "format",
+        "url",
+        "sha256",
+        "sizeBytes",
+        "artifactVersion"
+      ],
+      "properties": {
+        "os": {
+          "enum": [
+            "windows",
+            "macos",
+            "linux"
+          ]
+        },
+        "arch": {
+          "enum": [
+            "x64",
+            "arm64",
+            "universal"
+          ]
+        },
+        "format": {
+          "enum": [
+            "exe",
+            "msi",
+            "dmg",
+            "pkg",
+            "zip",
+            "appimage",
+            "deb",
+            "rpm"
+          ]
+        },
+        "url": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 2147483648
+        },
+        "artifactVersion": {
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "stable",
+            "beta"
+          ]
+        },
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "authenticode",
+                "apple-notarized",
+                "gpg",
+                "minisign"
+              ]
+            },
+            "signer": {
+              "type": "string",
+              "maxLength": 120
+            }
+          }
+        }
+      }
+    }
+  }
+}

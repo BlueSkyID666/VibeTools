@@ -72,7 +72,8 @@ pnpm dev
 
 ```powershell
 pnpm gen        # 生成 src/generated/registry.json 与 tool-loaders.tsx
-pnpm verify     # gen:check + tsc + next build
+pnpm test       # Schema 一致性、清单与注册表校验
+pnpm verify     # gen:check + tsc + test + next build
 ```
 
 ### 控制面（可选）
@@ -100,9 +101,9 @@ pnpm desktop:build
 | 前端 | Next.js 16 + React 19 | App Router、静态导出；目录与详情页 SSG |
 | UI | Ant Design 6 | 目录、筛选、详情、外链确认与下载确认 |
 | 类型 | TypeScript 5 | 清单/注册表类型与运行时契约 |
-| 控制面 | Python 3.13 + FastAPI | 清单校验、注册表生成、策展与 GitHub 集成 |
+| 控制面 | Python 3.13 + FastAPI | 桌面发行版的静态托管与只读目录 API；清单校验由生成器（Ajv Schema）完成 |
 | 打包 | pywebview + PyInstaller | 单文件桌面 exe |
-| 工具链 | pnpm 12 | 生成、校验、构建统一入口 |
+| 工具链 | pnpm 12 | 生成、校验、测试、构建统一入口；GitHub Actions 跑同一套检查 |
 
 ## 📁 目录结构
 
@@ -136,6 +137,8 @@ pnpm desktop:build
 - [x] `native` / `web` / `download` 三形态展示与进入
 - [x] FastAPI 控制面与静态站点托管
 - [x] 桌面单文件 exe
+- [x] 清单 / 注册表 JSON Schema 落盘，生成器 Ajv 校验
+- [x] CI：Web 检查、桌面导出构建、控制面 pytest
 - [ ] `wasm` 运行时与 Worker 契约
 - [ ] `api` 运行时与 `/api/t/[id]` 代理
 - [ ] `pnpm new` 脚手架、`manifests:check` / `catalog:check`
@@ -146,7 +149,7 @@ pnpm desktop:build
 
 欢迎提交工具条目、文档修订与实现改进：
 
-1. Fork 仓库，从 `main` 切出 `feat/tool-<id>` 或 `docs/<topic>`。
+1. 从 `dev-x` 切出 `feat/tool-<id>` 或 `docs/<topic>`（协作开发者从 `dev-l` 切），PR 合入 `dev-x`。
 2. 按 [清单规范](docs/02-Manifest-Spec.md) 编写 `tools/<id>/manifest.json`，需要代码时补入口 `.tsx`。
 3. 运行 `pnpm gen && pnpm verify`，提交生成物。
 4. 发起 PR，按 [贡献指南](CONTRIBUTING.md) 的检查清单自查。

@@ -338,6 +338,8 @@ flowchart LR
 
 Vercel 构建执行 `manifests:check → catalog:check → gen → build` 的快速路径；完整 `verify` 在 GitHub Actions 并行执行。两边必须调用同一脚本，禁止在 Vercel 配置里另写一套。
 
+> 当前实现状态（v0.4）：`manifests:check` 与 `catalog:check` 的阻断能力已并入 `pnpm gen` / `pnpm gen:check`（Schema + 语义 + 漂移），生成器使用 Ajv 直接校验 `public/schemas/*.schema.json`；`lint`、`budget`、`test:e2e`、`links:check` 仍是后续阶段目标。已落地：`gen`、`gen:check`、`typecheck`、`test`、`build`、`verify`、`desktop:build`，以及 GitHub Actions 的 Web / 桌面导出 / 控制面三条流水线。
+
 ### 8.3 生成物
 
 | 生成物 | 内容 | 消费者 |
@@ -504,7 +506,7 @@ Vercel 构建执行 `manifests:check → catalog:check → gen → build` 的快
 | **ADR-011** | 信任等级只由策展数据授予 | 防作者自封、防信任注水 | 维护者工作量 |
 | **ADR-012** | 浏览器内不执行 EXE；不做应用商店运行时 | 技术边界与安全责任 | 无法满足“平台直接运行 EXE”的期待 |
 | **ADR-013** | 提交 = GitHub 协作者权限 + PR 评审，不做公开自助上传 | 只允许被授权的人上传，控制上传面与供应链风险 | 收录依赖人工授权与评审 |
-| **ADR-014** | 前端 Ant Design 6 + React 19；控制面用 Python 3.13 + FastAPI，与公共站点同仓双部署 | AntD 组件生态与中文场景成熟；FastAPI 承担清单校验、注册表生成、策展与 GitHub 集成，公共站点保持静态、请求不依赖后端 | 两套语言与部署需同时纳入 CI |
+| **ADR-014** | 前端 Ant Design 6 + React 19；控制面用 Python 3.13 + FastAPI，与公共站点同仓双部署 | AntD 组件生态与中文场景成熟；FastAPI 负责桌面静态托管与只读目录 API，清单校验/注册表生成在 Node 构建链（Ajv + 生成器），公共站点保持静态、请求不依赖后端 | 两套语言与部署需同时纳入 CI |
 | **ADR-015** | 桌面交付 = 静态导出 + 本机 FastAPI + pywebview 窗口，PyInstaller 打成单文件 exe | 用户需要一个可双击、前后端一体的 GUI；复用同一 Web 代码与目录契约，不另写客户端 | 体积约 18.6MB；依赖 Windows WebView2、打包在 Windows 上执行 |
 
 ---
