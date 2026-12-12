@@ -139,10 +139,11 @@ pnpm desktop:build
 - [x] 桌面单文件 exe
 - [x] 清单 / 注册表 JSON Schema 落盘，生成器 Ajv 校验
 - [x] CI：Web 检查、桌面导出构建、控制面 pytest
-- [ ] `wasm` 运行时与 Worker 契约
-- [ ] `api` 运行时与 `/api/t/[id]` 代理
-- [ ] `pnpm new` 脚手架、`manifests:check` / `catalog:check`
-- [ ] Vercel 部署与 GitHub Release 资产校验
+- [x] `wasm` 运行时与 Worker 契约（`tools/word-count` 示例，含超时/取消）
+- [ ] `api` 运行时与 `/api/t/[id]` 代理（需要 server 部署形态，见 docs/01）
+- [x] `pnpm new` 脚手架、`manifests:check` / `catalog:check` / `downloads:check`
+- [x] GitHub Release 资产格式校验（`downloads:check`，不访问网络）
+- [ ] Vercel 部署（待账号、域名与部署方式确定）
 - [ ] 搜索索引、评分与评论（可选）
 
 ## 🤝 参与贡献

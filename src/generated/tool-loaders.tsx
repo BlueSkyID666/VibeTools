@@ -5,4 +5,5 @@ import type { ToolProps } from '@/lib/tool-runtime';
 
 export const toolLoaders: Record<string, () => Promise<{ default: ComponentType<ToolProps> }>> = {
   'hello-world': () => import('@tools/hello-world/HelloTool'),
+  'word-count': () => import('@tools/word-count/src/WordCountTool'),
 };

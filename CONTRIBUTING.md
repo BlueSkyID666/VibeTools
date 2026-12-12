@@ -12,15 +12,25 @@
 
 ```powershell
 pnpm install
-pnpm dev          # http://localhost:3000
-pnpm gen          # 改过 tools/ 或 catalog/ 后重新生成
-pnpm test         # Schema 一致性 + 清单/注册表校验
-pnpm verify       # gen:check + tsc + test + next build
+pnpm dev              # http://localhost:3000
+pnpm new --id my-tool --name "我的工具" --kind native --runtime wasm --category text
+pnpm gen              # 改过 tools/ 或 catalog/ 后重新生成
+pnpm manifests:check  # 只校验清单（Schema + 语义），不写生成物
+pnpm catalog:check    # 校验 trust / featured / embed 策展数据
+pnpm downloads:check  # 校验下载 URL 策略、sha256、大小与版本
+pnpm test             # Schema 一致性 + 清单/注册表校验
+pnpm verify           # gen:check + catalog/downloads + tsc + test + next build
 ```
 
 ## 🧩 新增一个工具
 
 每个工具放在 `tools/<id>/`，至少一份 `manifest.json`；`native` 还需要入口 `.tsx`。完整字段与校验规则见 [清单规范](docs/02-Manifest-Spec.md)。
+
+最快的起步方式是用脚手架生成骨架（`client` / `wasm` / `api` / `web` / `download` 都支持），再按需要改内容：
+
+```powershell
+pnpm new --id my-tool --name "我的工具" --kind native --runtime client --category developer
+```
 
 ### 🌐 web：外部网站
 
@@ -92,6 +102,7 @@ pnpm gen
 
 - `src/generated/registry.json` — 目录条目与策展数据
 - `src/generated/tool-loaders.tsx` — native 工具的动态加载映射
+- `src/generated/tool-worker-loaders.ts` — wasm 工具的 Worker 懒加载映射
 - `public/generated/tools/<id>/` — 从 `tools/<id>/assets/` 复制的图标/预览
 
 这些文件 **必须与清单一起提交**。CI 的 `pnpm gen:check` 会做漂移检查；手改生成物会在评审中被要求回退。

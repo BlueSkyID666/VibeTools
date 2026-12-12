@@ -1,0 +1,19 @@
+{
+  "manifestVersion": 1,
+  "id": "word-count",
+  "version": "0.1.0",
+  "kind": "native",
+  "name": "文本统计",
+  "description": "在平台托管的 Worker 中统计字符、中文、英文词、行数与预计阅读时间，长文本不阻塞界面。",
+  "category": "text",
+  "icon": "file-text",
+  "tags": ["text", "worker", "wasm", "demo"],
+  "author": { "name": "VibeTools Core", "github": "vibetools" },
+  "license": "MIT",
+  "status": "beta",
+  "runtime": "wasm",
+  "entry": "./src/WordCountTool.tsx",
+  "worker": "./src/worker.ts",
+  "permissions": [],
+  "capabilities": ["text/plain"]
+}

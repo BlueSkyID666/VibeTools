@@ -63,6 +63,19 @@ test('src/generated/registry.json 通过 registry Schema', () => {
   assert.equal(validateRegistry(registry), true, ajv.errorsText(validateRegistry.errors));
 });
 
+test('wasm 工具的 worker loader 已生成', () => {
+  const registry = readJson(path.join(ROOT, 'src', 'generated', 'registry.json'));
+  const workers = registry.tools.filter((tool) => tool.native?.worker);
+  assert.ok(workers.length > 0, '至少需要一个 wasm 工具来验证 worker 生成');
+  const source = fs.readFileSync(
+    path.join(ROOT, 'src', 'generated', 'tool-worker-loaders.ts'),
+    'utf8',
+  );
+  for (const tool of workers) {
+    assert.match(source, new RegExp(`'${tool.id}':`), `${tool.id} 缺少 worker loader`);
+  }
+});
+
 test('Schema 拒绝缺少 entry 的 native 清单', () => {
   const valid = manifestFiles()
     .map(readJson)

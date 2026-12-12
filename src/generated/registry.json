@@ -3,7 +3,7 @@
   "schemaVersion": 2,
   "generatedBy": "scripts/generate-registry.mjs",
   "platformVersion": "1.0.0",
-  "inputDigest": "043dc67ca1a49a40e932a31e5de238261f9fae597498c1ceea36207cdce56dc0",
+  "inputDigest": "67cdcbf74c07efd5a962c52e45f27c2d33bf6c5de8ee92eedd26af0da2a811c8",
   "tools": [
     {
       "id": "excalidraw",
@@ -174,6 +174,46 @@
         "mode": "link",
         "embedAllowed": false,
         "launchPath": "/go/photopea"
+      }
+    },
+    {
+      "id": "word-count",
+      "version": "0.1.0",
+      "kind": "native",
+      "name": "文本统计",
+      "description": "在平台托管的 Worker 中统计字符、中文、英文词、行数与预计阅读时间，长文本不阻塞界面。",
+      "category": "text",
+      "icon": {
+        "type": "lucide",
+        "name": "file-text"
+      },
+      "tags": [
+        "text",
+        "worker",
+        "wasm",
+        "demo"
+      ],
+      "author": {
+        "name": "VibeTools Core",
+        "github": "vibetools"
+      },
+      "license": "MIT",
+      "status": "beta",
+      "route": "/tools/word-count",
+      "trust": {
+        "level": "community"
+      },
+      "featured": false,
+      "sourceHash": "4cded89bb05cc04b3026aff7f4fa5d5cbe160a35ea02a27d1fdb780e1ebb40d8",
+      "sourcePath": "tools/word-count",
+      "native": {
+        "runtime": "wasm",
+        "entry": "./src/WordCountTool.tsx",
+        "permissions": [],
+        "capabilities": [
+          "text/plain"
+        ],
+        "worker": "./src/worker.ts"
       }
     }
   ]

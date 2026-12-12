@@ -11,7 +11,11 @@
     "test": "node --test \"scripts/tests/*.test.mjs\"",
     "gen": "node scripts/generate-registry.mjs",
     "gen:check": "node scripts/generate-registry.mjs --check",
-    "verify": "node scripts/generate-registry.mjs --check && tsc --noEmit && node --test \"scripts/tests/*.test.mjs\" && next build",
+    "manifests:check": "node scripts/generate-registry.mjs --manifests-only",
+    "catalog:check": "node scripts/check-catalog.mjs",
+    "downloads:check": "node scripts/check-downloads.mjs",
+    "new": "node scripts/new-tool.mjs",
+    "verify": "node scripts/generate-registry.mjs --check && node scripts/check-catalog.mjs && node scripts/check-downloads.mjs && tsc --noEmit && node --test \"scripts/tests/*.test.mjs\" && next build",
     "desktop:build": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-desktop.ps1"
   },
   "dependencies": {

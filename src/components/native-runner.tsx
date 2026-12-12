@@ -23,19 +23,7 @@ for (const [id, loader] of Object.entries(toolLoaders)) {
 }
 
 export function NativeRunner({ tool }: { tool: RegistryTool }) {
-  const native = tool.native;
-  if (!native) return null;
-
-  if (native.runtime !== 'client') {
-    return (
-      <Alert
-        type="info"
-        showIcon
-        message={`${native.runtime === 'wasm' ? 'WASM' : 'API'} 运行时将在下一阶段接入`}
-        description="清单与页面已就绪；运行器会按 docs/01 声明的 ToolHost 契约实现，字节只在浏览器内处理。"
-      />
-    );
-  }
+  if (!tool.native) return null;
 
   const Component = dynamicTools[tool.id];
   if (!Component) {

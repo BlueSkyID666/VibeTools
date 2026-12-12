@@ -2,7 +2,7 @@
 
 > **版本**：0.2.0（草案，待评审）  
 > **日期**：2026-12-12  
-> **状态**：Phase 1 设计文档，禁止据此直接写业务代码  
+> **状态**：规范随实现演进（v0.2）；Schema 以 `public/schemas/*.schema.json` 为准，二者由测试强制一致  
 > **相对 0.1.0 的变化**：清单从「只描述仓库内插件」升级为「一个 `kind` 三种交付形态」；新增 `web`、`download` 分支、`screenshots`、下载制品与完整性字段；注册表 `schemaVersion` 升为 `2`。0.1.0 未实现、未发布，本版不做迁移。
 
 ---
@@ -1396,6 +1396,7 @@ export interface WorkerResult {
 - 只允许结构化克隆的数据；禁止 DOM、React、`window`、`document`。
 - 平台负责创建、超时、取消与终止 Worker；工具不得自行 `new Worker`。
 - 超时默认 30 秒，上限 120 秒；取消时 `signal.aborted=true`，工具应尽快返回。
+- 生成器为每个带 `worker` 的 native 工具生成 `src/generated/tool-worker-loaders.ts`（`id → 懒加载 worker 模块`）；工具 UI 通过平台提供的 `runWorkerTask(toolId, input, options?, { timeoutMs, signal })` 调用，不直接创建 Worker。
 
 #### 8.2.4 `ToolHandler`（`api`）
 

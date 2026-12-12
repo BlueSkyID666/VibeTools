@@ -2,7 +2,7 @@
 
 > **版本**：0.2.1（草案，待评审）  
 > **日期**：2026-12-12  
-> **状态**：Phase 1 设计文档，禁止据此直接写业务代码  
+> **状态**：设计文档随实现演进（v0.2）；Schema、命令与运行期细节以仓库代码为准  
 > **相对 0.1.0 的变化**：工具不再只限于「仓库内插件」。平台定位调整为**多形态工具目录 + 启动器 + 原生工具运行时**，统一支持 `native`（内置）/ `web`（网站）/ `download`（可下载桌面程序）三类交付形态。这是一次破坏性架构修订，`docs/02` 同步重写。
 
 ---
@@ -338,7 +338,7 @@ flowchart LR
 
 Vercel 构建执行 `manifests:check → catalog:check → gen → build` 的快速路径；完整 `verify` 在 GitHub Actions 并行执行。两边必须调用同一脚本，禁止在 Vercel 配置里另写一套。
 
-> 当前实现状态（v0.4）：`manifests:check` 与 `catalog:check` 的阻断能力已并入 `pnpm gen` / `pnpm gen:check`（Schema + 语义 + 漂移），生成器使用 Ajv 直接校验 `public/schemas/*.schema.json`；`lint`、`budget`、`test:e2e`、`links:check` 仍是后续阶段目标。已落地：`gen`、`gen:check`、`typecheck`、`test`、`build`、`verify`、`desktop:build`，以及 GitHub Actions 的 Web / 桌面导出 / 控制面三条流水线。
+> 当前实现状态（v0.5）：`manifests:check`（Schema + 语义）、`catalog:check`（策展引用/结构）、`downloads:check`（制品格式）、`gen` / `gen:check`（含 `src/generated/tool-worker-loaders.ts`）、`typecheck`、`test`、`build`、`verify` 已落地，生成器用 Ajv 校验 `public/schemas/*.schema.json`；`wasm` 运行时（Worker + 超时/取消）已接入，示例见 `tools/word-count`。`api` 运行时与 `/api/t/[id]` 代理尚未落地：它需要 server 部署形态，与桌面静态导出互斥，待部署决策（见 §14 风险/待办）。`lint`、`budget`、`test:e2e`、`links:check` 仍是后续目标。
 
 ### 8.3 生成物
 
@@ -346,9 +346,10 @@ Vercel 构建执行 `manifests:check → catalog:check → gen → build` 的快
 |---|---|---|
 | `tools.manifest.json` | 平台注册表（三种形态、信任、下载制品） | Shell、CI、外部工具、AI Agent |
 | `src/generated/registry.ts` | 带类型的注册表 | Shell、测试 |
-| `src/generated/search-index.json` | 轻量搜索索引（名称、描述、标签、分类、形态） | 客户端搜索 |
+| `src/generated/search-index.json` | 轻量搜索索引（可选，待实现） | 客户端搜索 |
 | `src/generated/tool-loaders.tsx` | `native`：`id → dynamic(import(...))` | ToolHost |
-| `src/generated/tool-handlers.ts` | `native`：`id → () => import(handler)` | API 代理 |
+| `src/generated/tool-worker-loaders.ts` | `native wasm`：`id → 懒加载 worker` | Worker 运行时 |
+| `src/generated/tool-handlers.ts` | `native api`：`id → () => import(handler)`（api 运行时待实现） | API 代理 |
 | `public/generated/tools/<id>/…` | 图标、预览图、截图 | 详情页、OG image |
 
 生成规则：按 `id` 升序、LF 换行、两空格缩进、无时间戳、无绝对路径。**同一输入必须产出字节级相同的输出。**
