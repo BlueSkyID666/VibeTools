@@ -6,6 +6,8 @@
 
 **清单驱动的工具目录：浏览器内工具、外部网站与桌面程序，一个界面发现、比较、进入。**
 
+**[🌐 线上版本](https://vibetools-liard.vercel.app)** · **控制面 API** `/api/v1/tools`、`/health`
+
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white)](https://react.dev)
 [![Ant Design](https://img.shields.io/badge/Ant_Design-6-1677FF?style=flat-square&logo=antdesign&logoColor=white)](https://ant.design)
