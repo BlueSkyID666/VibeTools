@@ -58,6 +58,13 @@ def test_categories_and_stats():
     assert sum(stats["byKind"].values()) == len(tools)
 
 
+def test_api_docs_and_openapi():
+    assert client.get("/api/docs").status_code == 200
+    spec = client.get("/api/openapi.json").json()
+    assert "/api/v1/tools" in spec["paths"]
+    assert "/api/v1/stats" in spec["paths"]
+
+
 def test_unknown_tool_returns_404():
     response = client.get("/api/v1/tools/does-not-exist")
     assert response.status_code == 404

@@ -6,7 +6,7 @@
 
 **清单驱动的工具目录：浏览器内工具、外部网站与桌面程序，一个界面发现、比较、进入。**
 
-**[🌐 线上版本](https://vibetools-liard.vercel.app)** · **控制面 API** `/api/v1/tools`（支持 `category` / `kind` / `q` / `featured`）、`/api/v1/tools/{id}`、`/api/v1/categories`、`/api/v1/stats`、`/health`
+**[🌐 线上版本](https://vibetools-liard.vercel.app)** · **控制面 API** `/api/v1/tools`（支持 `category` / `kind` / `q` / `featured`）、`/api/v1/tools/{id}`、`/api/v1/categories`、`/api/v1/stats`、`/health` · **[API 文档](/api/docs)**
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white)](https://react.dev)
@@ -29,6 +29,7 @@
 - 🌐 **多形态统一入口** — 浏览器内工具、已审核的外部网站、可下载的桌面程序，在同一条目里呈现，按形态给出不同的进入方式。
 - 🧱 **生成物入库** — `registry.json` 与 loader 映射提交到仓库，PR diff 可审、`git bisect` 有意义，CI 用 `gen:check` 阻断漂移。
 - 🔒 **平台不越界** — 浏览器里不执行 EXE，不为下载文件背书；需要服务的工具走统一代理，不开放任意跨域请求。
+- ❤️ **本地收藏** — 工具卡片与详情页一键收藏，`/favorites` 集中查看；数据只存在本机浏览器，不上传。
 - 🖥️ **可打包成桌面应用** — 同一套前端 + FastAPI 控制面用 pywebview/PyInstaller 打成单文件 exe，双击即用。
 
 ## 📸 界面预览
@@ -148,6 +149,7 @@ pnpm desktop:build
 - [x] Vercel 部署（Next 前端 + FastAPI 控制面，https://vibetools-liard.vercel.app）
 - [x] 站内搜索（导航栏关键词 → 目录筛选）
 - [x] 基础安全响应头（nosniff / Referrer-Policy / Permissions-Policy / frame-ancestors）
+- [x] 本地收藏与 `/favorites` 收藏页（localStorage，无后端）
 - [ ] 评分与评论（可选）
 
 ## 🤝 参与贡献

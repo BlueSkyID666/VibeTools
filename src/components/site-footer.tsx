@@ -15,6 +15,7 @@ const COLUMNS: Array<{
     links: [
       { label: '工具目录', href: '/tools' },
       { label: '分类浏览', href: '/categories' },
+      { label: '我的收藏', href: '/favorites' },
       { label: '收录标准', href: '/standards' },
     ],
   },

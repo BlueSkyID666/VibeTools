@@ -12,6 +12,7 @@ const MOBILE_ITEMS: MenuProps['items'] = [
   { key: 'search', label: <Link href="/tools">搜索工具</Link> },
   { key: 'catalog', label: <Link href="/tools">工具库</Link> },
   { key: 'categories', label: <Link href="/categories">分类</Link> },
+  { key: 'favorites', label: <Link href="/favorites">我的收藏</Link> },
   { key: 'standards', label: <Link href="/standards">收录标准</Link> },
   { type: 'divider' as const },
   {
@@ -105,6 +106,9 @@ export function SiteHeader() {
           </Button>
           <Button type="text" onClick={() => router.push('/categories')}>
             分类
+          </Button>
+          <Button type="text" onClick={() => router.push('/favorites')}>
+            我的收藏
           </Button>
           <Button type="text" onClick={() => router.push('/standards')}>
             收录标准

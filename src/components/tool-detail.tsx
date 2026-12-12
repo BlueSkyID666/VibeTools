@@ -26,6 +26,7 @@ import { useState } from 'react';
 import type { DownloadArtifact, RegistryTool } from '@/lib/registry';
 import { categoryLabel, formatBytes, KIND_LABELS } from '@/lib/registry';
 
+import { FavoriteButton } from './favorite-button';
 import { NativeRunner } from './native-runner';
 import { RelatedTools } from './related-tools';
 import { IconBadge, KindTag, TrustTag } from './tool-visuals';
@@ -69,6 +70,7 @@ export function ToolDetailView({ tool, related }: { tool: RegistryTool; related:
                 {tool.name}
               </Typography.Title>
               <TrustTag level={tool.trust.level} />
+              <FavoriteButton toolId={tool.id} size="middle" variant="default" />
               {tool.featured ? (
                 <Tag color="gold" style={{ marginInlineEnd: 0 }}>
                   精选

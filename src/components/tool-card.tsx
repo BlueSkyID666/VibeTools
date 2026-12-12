@@ -7,6 +7,7 @@ import Link from 'next/link';
 import type { RegistryTool } from '@/lib/registry';
 import { categoryLabel } from '@/lib/registry';
 
+import { FavoriteButton } from './favorite-button';
 import { IconBadge, KindTag, TrustTag } from './tool-visuals';
 
 export function ToolCard({ tool }: { tool: RegistryTool }) {
@@ -20,7 +21,10 @@ export function ToolCard({ tool }: { tool: RegistryTool }) {
         <Flex vertical gap={16} style={{ height: '100%' }}>
           <Flex align="flex-start" justify="space-between" gap={12}>
             <IconBadge icon={tool.icon} />
-            <TrustTag level={tool.trust.level} />
+            <Flex align="center" gap={4}>
+              <FavoriteButton toolId={tool.id} />
+              <TrustTag level={tool.trust.level} />
+            </Flex>
           </Flex>
 
           <div>

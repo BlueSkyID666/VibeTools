@@ -18,6 +18,9 @@ app = FastAPI(
     title="VibeTools Control Plane",
     version=__version__,
     description="清单校验、注册表生成与目录数据的控制面。公共站点不依赖此服务的请求路径。",
+    docs_url="/api/docs",
+    redoc_url=None,
+    openapi_url="/api/openapi.json",
 )
 
 _allowed_origins = os.environ.get("VIBETOOLS_ALLOWED_ORIGINS", "").strip()
@@ -114,6 +117,7 @@ def get_tool(tool_id: str) -> dict[str, Any]:
 @app.api_route(
     "/api/{path:path}",
     methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    include_in_schema=False,
 )
 def api_not_found(path: str) -> None:
     """未知 API 路径统一返回 JSON 404，避免落入前端静态托管。"""
