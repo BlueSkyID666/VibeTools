@@ -5,9 +5,12 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import __version__
-from .config import REGISTRY_PATH
+from .config import FRONTEND_DIR, REGISTRY_PATH
 
 app = FastAPI(
     title="VibeTools Control Plane",
@@ -28,7 +31,7 @@ def load_registry() -> dict[str, Any]:
     if not REGISTRY_PATH.exists():
         raise HTTPException(
             status_code=503,
-            detail="registry.json 尚未生成；先运行 pnpm --dir web build 或注册表生成器。",
+            detail="registry.json 尚未生成；先运行 pnpm gen。",
         )
     return json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
 
@@ -54,3 +57,24 @@ def get_tool(tool_id: str) -> dict[str, Any]:
         if tool["id"] == tool_id:
             return tool
     raise HTTPException(status_code=404, detail="工具不存在")
+
+
+def mount_frontend() -> bool:
+    """桌面发行版：由同一进程托管 Next 静态导出。"""
+    index = FRONTEND_DIR / "index.html"
+    if not index.exists():
+        return False
+    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+    return True
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(request, exc: StarletteHTTPException):
+    if exc.status_code == 404 and not request.url.path.startswith("/api"):
+        not_found = FRONTEND_DIR / "404.html"
+        if not_found.exists():
+            return FileResponse(not_found, status_code=404)
+    return JSONResponse({"detail": exc.detail}, status_code=exc.status_code)
+
+
+mount_frontend()

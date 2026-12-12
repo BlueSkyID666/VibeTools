@@ -12,8 +12,13 @@ out/
 __pycache__/
 *.py[cod]
 .venv/
+.venv-*/
 .pytest_cache/
 .ruff_cache/
+
+# desktop packaging
+build/
+dist/
 
 # env & secrets
 .env
@@ -30,3 +35,7 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# packaging scratch
+*.spec
+*.egg-info/

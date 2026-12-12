@@ -28,6 +28,16 @@ pnpm verify     # gen:check + tsc + next build
 pnpm start
 ```
 
+## 桌面版（单文件 exe）
+
+`dist/VibeTools.exe` 把静态导出的前端、FastAPI 控制面与 pywebview 窗口打成一个可双击运行的文件（随机本机端口，日志在 `%LOCALAPPDATA%\VibeTools\vibetools.log`）。
+
+```powershell
+pnpm desktop:build
+```
+
+首次会创建 `server/.venv-desktop` 并安装 pywebview/PyInstaller。要求 Windows + Edge WebView2（Win10/11 一般已内置；缺失时回退到 Edge 应用窗口）。静态模式只覆盖 `native` 的 `client` 与 `web`/`download` 目录跳转；需要 `/api/t/[id]` 的 `api` 工具仍走 Vercel 形态。
+
 ## 控制面
 
 需要 Python 3.13。
@@ -49,8 +59,9 @@ src/generated/        registry.json 与 tool-loaders.tsx（生成物，勿手改
 src/lib/              类型、标签与 ToolProps
 tools/<id>/           manifest.json + 工具代码与资源
 catalog/curation/     trust / featured / embed 白名单
-scripts/              generate-registry.mjs
+scripts/              generate-registry.mjs、build-desktop.ps1
 server/               FastAPI 控制面
+desktop/              launcher.py + icon.ico（桌面打包入口）
 docs/                 01 架构、02 清单与注册表规范
 ```
 

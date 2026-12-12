@@ -1,6 +1,6 @@
 # 01 · 总体架构设计（VibeTools）
 
-> **版本**：0.2.0（草案，待评审）  
+> **版本**：0.2.1（草案，待评审）  
 > **日期**：2026-12-12  
 > **状态**：Phase 1 设计文档，禁止据此直接写业务代码  
 > **相对 0.1.0 的变化**：工具不再只限于「仓库内插件」。平台定位调整为**多形态工具目录 + 启动器 + 原生工具运行时**，统一支持 `native`（内置）/ `web`（网站）/ `download`（可下载桌面程序）三类交付形态。这是一次破坏性架构修订，`docs/02` 同步重写。
@@ -334,6 +334,7 @@ flowchart LR
 | `pnpm test:e2e` | 三种形态的详情页/启动/下载冒烟 + axe | 是 |
 | `pnpm links:check` | 外链 HEAD、下载 URL 可达性、重定向域名变化 | 否（定时任务告警） |
 | `pnpm verify` | 以上阻断项的总入口 | 是 |
+| `pnpm desktop:build` | 静态导出 + PyInstaller 单文件 exe（`scripts/build-desktop.ps1`） | 否（发布时执行） |
 
 Vercel 构建执行 `manifests:check → catalog:check → gen → build` 的快速路径；完整 `verify` 在 GitHub Actions 并行执行。两边必须调用同一脚本，禁止在 Vercel 配置里另写一套。
 
@@ -504,6 +505,7 @@ Vercel 构建执行 `manifests:check → catalog:check → gen → build` 的快
 | **ADR-012** | 浏览器内不执行 EXE；不做应用商店运行时 | 技术边界与安全责任 | 无法满足“平台直接运行 EXE”的期待 |
 | **ADR-013** | 提交 = GitHub 协作者权限 + PR 评审，不做公开自助上传 | 只允许被授权的人上传，控制上传面与供应链风险 | 收录依赖人工授权与评审 |
 | **ADR-014** | 前端 Ant Design 6 + React 19；控制面用 Python 3.13 + FastAPI，与公共站点同仓双部署 | AntD 组件生态与中文场景成熟；FastAPI 承担清单校验、注册表生成、策展与 GitHub 集成，公共站点保持静态、请求不依赖后端 | 两套语言与部署需同时纳入 CI |
+| **ADR-015** | 桌面交付 = 静态导出 + 本机 FastAPI + pywebview 窗口，PyInstaller 打成单文件 exe | 用户需要一个可双击、前后端一体的 GUI；复用同一 Web 代码与目录契约，不另写客户端 | 体积约 18.6MB；依赖 Windows WebView2、打包在 Windows 上执行 |
 
 ---
 
@@ -589,3 +591,4 @@ Vercel 构建执行 `manifests:check → catalog:check → gen → build` 的快
 |---|---|---|
 | 0.1.0 | 2026-12-12 | 首版：仅支持仓库内 `native` 插件 |
 | 0.2.0 | 2026-12-12 | 破坏性修订：引入 `native`/`web`/`download` 三形态、信任分级、外链确认、下载完整性、策展数据与多形态验收；提交=GitHub 协作者 + PR，EXE 走 GitHub Releases/外链 |
+| 0.2.1 | 2026-12-12 | 桌面模式：`VIBETOOLS_DESKTOP=1` 静态导出、FastAPI 托管前端与 API、pywebview 窗口、`scripts/build-desktop.ps1` 产出单文件 exe |
