@@ -19,6 +19,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## VibeTools 项目约定
 
 - 分支：`dev-x` 是默认集成分支（执行代理的修改提交到这里）；`dev-l` 是另一位协作开发者；`main` 是发布分支，只有用户明确要求时才合并或推送。
+- 分支同步（临时）：在用户明确说停止之前，每次向 `dev-x` 提交后把 `dev-l` 快进到 `dev-x`（`git push origin dev-x:dev-l`），保持两条集成分支一致。
 - 修改前先 `git pull --rebase --autostash origin dev-x`；改完必须跑 `pnpm gen:check`、`pnpm typecheck`、`pnpm test`、`pnpm build`（桌面改动加 `VIBETOOLS_DESKTOP=1 pnpm build`）。
 - 清单是唯一事实源：结构契约在 `public/schemas/*.schema.json`，必须与 `docs/02-Manifest-Spec.md` 同步（`pnpm test` 会检查）。
 - 改过 `tools/`、`catalog/curation/` 或生成器后运行 `pnpm gen` 并提交生成物。
