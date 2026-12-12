@@ -1303,6 +1303,9 @@ flowchart LR
 | `/tools` | 目录列表 + 筛选（kind/category/trust/os） | 注册表 + 搜索索引 | 静态生成 |
 | `/tools/[id]` | 详情页；`native` 直接渲染，`web`/`download` 展示启动/下载区 | 注册表 | `generateStaticParams` + `dynamicParams=false` |
 | `/go/[id]` | `web` 外链确认页 | 注册表 | 只接受 `kind=web`；其余 404 |
+| `/standards` | 收录与信任标准（三级信任、审查、下载/嵌入政策） | 静态内容 | 静态生成；头部/页脚入口 |
+| `/sitemap.xml` | 站点地图 | 注册表 | 构建期生成；包含全部工具路由 |
+| `/robots.txt` | 抓取规则 | 静态 | 构建期生成；声明 sitemap |
 | `/categories/[slug]` | 分类页 | 注册表 | 8 个固定分类 |
 | `/api/t/[id]` | `native` `api` 代理 | 生成的 handler map | 只接受 `kind=native` 且 `runtime=api` |
 
@@ -1504,6 +1507,8 @@ export type ToolHandler = (req: Request, ctx: ToolContext) => Promise<Response>;
 | `download` | `SoftwareApplication` | `name`、`description`、`applicationCategory`、`operatingSystem`（按制品汇总）、`softwareVersion`、`downloadUrl`（仅推荐制品）、`fileSize` |
 
 - 每个工具页 `canonical` 指向 `/tools/<id>`；`/go/<id>` 不索引（`noindex`）。
+- `sitemap.xml` 由构建期生成，包含首页、`/standards` 与全部 `tool.route`；`robots.txt` 声明 sitemap 地址。
+- 工具页输出 JSON-LD：`native`/`download` 用 `SoftwareApplication`，`web` 用 `WebApplication`；`download` 可带 `softwareVersion`。
 - `download` 的 `downloadUrl` 只放一个推荐制品；其余平台在页面内展示，避免结构化数据歧义。
 - OG 图由生成器产出：图标 + 名称 + 分类 + 信任徽标；不动态渲染用户输入。
 
@@ -1851,5 +1856,6 @@ Schema 管结构，本节管**跨字段、文件系统、策略与引用**。错
 | 0.1.0 | 2026-12-12 | 首版：仅 `native`，三种 runtime，注册表 `schemaVersion` 1 |
 | 0.2.0 | 2026-12-12 | 破坏性扩展：`kind` 三形态；`web`/`download` 分支；`screenshots`、制品与完整性；策展数据与信任；注册表 `schemaVersion` 2；native 的 `entry` 统一为 `.tsx` UI，`worker`/`server` 承载计算；提交=GitHub 协作者 + PR，下载制品走 GitHub Releases/外链 |
 | 0.2.1 | 2026-12-12 | 注册表 schema 补齐生成器实际字段：`native.worker`、`native.server`、`sourcePath`、`download.releaseNotesUrl`；与 `scripts/generate-registry.mjs` 对齐 |
+| 0.2.2 | 2026-12-12 | 路由表补 `/standards`、`/sitemap.xml`、`/robots.txt`；SEO 约定补 sitemap/robots 与 JSON-LD 类型（`SoftwareApplication`/`WebApplication`） |
 
 

@@ -2,6 +2,7 @@
 
 import { ArrowRightOutlined, SearchOutlined } from '@ant-design/icons';
 import {
+  Button,
   Card,
   Col,
   Empty,
@@ -9,19 +10,22 @@ import {
   Input,
   Row,
   Segmented,
+  Select,
+  Space,
   Statistic,
   Tag,
   Typography,
 } from 'antd';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
-import type { RegistryTool, ToolKind } from '@/lib/registry';
+import type { RegistryTool, ToolKind, TrustLevel } from '@/lib/registry';
 import { categoryLabel } from '@/lib/registry';
 
 import { IconBadge, KindTag, TrustTag } from './tool-visuals';
 
 type KindFilter = 'all' | ToolKind;
+type SortKey = 'featured' | 'newest' | 'name';
 
 const KIND_OPTIONS: Array<{ label: string; value: KindFilter }> = [
   { label: '全部形态', value: 'all' },
@@ -29,6 +33,38 @@ const KIND_OPTIONS: Array<{ label: string; value: KindFilter }> = [
   { label: '网站', value: 'web' },
   { label: '桌面程序', value: 'download' },
 ];
+
+const SORT_OPTIONS: Array<{ label: string; value: SortKey }> = [
+  { label: '精选优先', value: 'featured' },
+  { label: '最近评审', value: 'newest' },
+  { label: '名称 A-Z', value: 'name' },
+];
+
+const TRUST_RANK: Record<TrustLevel, number> = {
+  official: 0,
+  verified: 1,
+  community: 2,
+};
+
+const KIND_VALUES: KindFilter[] = ['all', 'native', 'web', 'download'];
+const SORT_VALUES: SortKey[] = ['featured', 'newest', 'name'];
+
+function readUrlState() {
+  if (typeof window === 'undefined') {
+    return { query: '', kind: 'all' as KindFilter, category: 'all', sort: 'featured' as SortKey };
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const kindParam = params.get('kind') ?? 'all';
+  const sortParam = params.get('sort') ?? 'featured';
+
+  return {
+    query: params.get('q') ?? '',
+    kind: KIND_VALUES.includes(kindParam as KindFilter) ? (kindParam as KindFilter) : 'all',
+    category: params.get('category') ?? 'all',
+    sort: SORT_VALUES.includes(sortParam as SortKey) ? (sortParam as SortKey) : 'featured',
+  };
+}
 
 function ToolCard({ tool }: { tool: RegistryTool }) {
   return (
@@ -83,6 +119,32 @@ export function HomeView({ tools }: { tools: RegistryTool[] }) {
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<KindFilter>('all');
   const [category, setCategory] = useState<string>('all');
+  const [sort, setSort] = useState<SortKey>('featured');
+  const [urlReady, setUrlReady] = useState(false);
+
+  useEffect(() => {
+    const state = readUrlState();
+    setQuery(state.query);
+    setKind(state.kind);
+    setCategory(state.category);
+    setSort(state.sort);
+    setUrlReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!urlReady) return;
+
+    const params = new URLSearchParams();
+    const trimmed = query.trim();
+    if (trimmed) params.set('q', trimmed);
+    if (kind !== 'all') params.set('kind', kind);
+    if (category !== 'all') params.set('category', category);
+    if (sort !== 'featured') params.set('sort', sort);
+
+    const search = params.toString();
+    const next = `${window.location.pathname}${search ? `?${search}` : ''}`;
+    window.history.replaceState(null, '', next);
+  }, [query, kind, category, sort, urlReady]);
 
   const categoryOptions = useMemo(() => {
     const counts = new Map<string, number>();
@@ -110,6 +172,29 @@ export function HomeView({ tools }: { tools: RegistryTool[] }) {
         .includes(q);
     });
   }, [tools, kind, category, query]);
+
+  const visible = useMemo(() => {
+    const collator = new Intl.Collator('zh-CN');
+    return [...filtered].sort((a, b) => {
+      if (sort === 'name') return collator.compare(a.name, b.name);
+      if (sort === 'newest') {
+        const reviewed = (b.trust.reviewedAt ?? '').localeCompare(a.trust.reviewedAt ?? '');
+        return reviewed !== 0 ? reviewed : collator.compare(a.name, b.name);
+      }
+      if (a.featured !== b.featured) return a.featured ? -1 : 1;
+      const trust = TRUST_RANK[a.trust.level] - TRUST_RANK[b.trust.level];
+      return trust !== 0 ? trust : collator.compare(a.name, b.name);
+    });
+  }, [filtered, sort]);
+
+  const hasFilters = query.trim() !== '' || kind !== 'all' || category !== 'all' || sort !== 'featured';
+
+  const resetFilters = () => {
+    setQuery('');
+    setKind('all');
+    setCategory('all');
+    setSort('featured');
+  };
 
   const verifiedCount = tools.filter((tool) => tool.trust.level !== 'community').length;
   const nativeCount = tools.filter((tool) => tool.kind === 'native').length;
@@ -154,12 +239,14 @@ export function HomeView({ tools }: { tools: RegistryTool[] }) {
               onChange={(event) => setQuery(event.target.value)}
               style={{ maxWidth: 420 }}
             />
-            <Segmented
-              size="large"
-              options={KIND_OPTIONS}
-              value={kind}
-              onChange={(value) => setKind(value as KindFilter)}
-            />
+            <div style={{ maxWidth: '100%', overflowX: 'auto' }}>
+              <Segmented
+                size="large"
+                options={KIND_OPTIONS}
+                value={kind}
+                onChange={(value) => setKind(value as KindFilter)}
+              />
+            </div>
           </Flex>
 
           <Flex gap={40} wrap style={{ marginTop: 34 }}>
@@ -171,34 +258,63 @@ export function HomeView({ tools }: { tools: RegistryTool[] }) {
       </section>
 
       <section id="categories" style={{ maxWidth: 1200, margin: '0 auto', padding: '8px 24px 0' }}>
-        <Segmented
-          block
-          options={categoryOptions}
-          value={category}
-          onChange={(value) => setCategory(String(value))}
-        />
+        <div style={{ overflowX: 'auto', paddingBottom: 4 }}>
+          <Segmented
+            block
+            options={categoryOptions}
+            value={category}
+            onChange={(value) => setCategory(String(value))}
+            style={{ minWidth: 560 }}
+          />
+        </div>
       </section>
 
       <section id="catalog" style={{ maxWidth: 1200, margin: '0 auto', padding: '28px 24px 80px' }}>
-        <Flex align="baseline" justify="space-between" style={{ marginBottom: 18 }}>
-          <Typography.Title level={3} style={{ margin: 0 }}>
-            工具目录
-          </Typography.Title>
-          <Typography.Text type="secondary">
-            {filtered.length} / {tools.length}
-          </Typography.Text>
+        <Flex align="center" justify="space-between" gap={12} wrap style={{ marginBottom: 18 }}>
+          <Flex align="baseline" gap={10} wrap>
+            <Typography.Title level={3} style={{ margin: 0 }}>
+              工具目录
+            </Typography.Title>
+            <Typography.Text type="secondary">
+              {visible.length} / {tools.length}
+            </Typography.Text>
+          </Flex>
+
+          <Space size={8} wrap>
+            <Typography.Text type="secondary">排序</Typography.Text>
+            <Select
+              size="middle"
+              value={sort}
+              options={SORT_OPTIONS}
+              onChange={(value) => setSort(value)}
+              style={{ width: 132 }}
+              aria-label="排序方式"
+            />
+            {hasFilters ? (
+              <Button onClick={resetFilters} size="middle">
+                重置筛选
+              </Button>
+            ) : null}
+          </Space>
         </Flex>
 
-        {filtered.length > 0 ? (
+        {visible.length > 0 ? (
           <Row gutter={[18, 18]}>
-            {filtered.map((tool) => (
+            {visible.map((tool) => (
               <Col key={tool.id} xs={24} sm={12} lg={8}>
                 <ToolCard tool={tool} />
               </Col>
             ))}
           </Row>
         ) : (
-          <Empty description="没有匹配的工具，换个关键词或筛选条件试试" style={{ padding: '64px 0' }} />
+          <Empty
+            description="没有匹配的工具，换个关键词或筛选条件试试"
+            style={{ padding: '64px 0' }}
+          >
+            <Button type="primary" onClick={resetFilters}>
+              清空筛选
+            </Button>
+          </Empty>
         )}
       </section>
     </>

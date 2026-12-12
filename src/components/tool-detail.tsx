@@ -27,6 +27,7 @@ import type { DownloadArtifact, RegistryTool } from '@/lib/registry';
 import { categoryLabel, formatBytes, KIND_LABELS } from '@/lib/registry';
 
 import { NativeRunner } from './native-runner';
+import { RelatedTools } from './related-tools';
 import { IconBadge, KindTag, TrustTag } from './tool-visuals';
 
 const STATUS_LABELS: Record<RegistryTool['status'], string> = {
@@ -47,7 +48,7 @@ const OS_LABELS: Record<DownloadArtifact['os'], string> = {
   linux: 'Linux',
 };
 
-export function ToolDetailView({ tool }: { tool: RegistryTool }) {
+export function ToolDetailView({ tool, related }: { tool: RegistryTool; related: RegistryTool[] }) {
   return (
     <div style={{ maxWidth: 1200, margin: '0 auto', padding: '28px 24px 72px' }}>
       <Breadcrumb
@@ -96,6 +97,8 @@ export function ToolDetailView({ tool }: { tool: RegistryTool }) {
           <MetaCard tool={tool} />
         </Col>
       </Row>
+
+      <RelatedTools tools={related} />
     </div>
   );
 }

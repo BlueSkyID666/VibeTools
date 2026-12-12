@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 
 import { Providers } from '@/components/providers';
+import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 
 import './globals.css';
@@ -22,31 +23,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <AntdRegistry>
           <Providers>
-            <SiteHeader />
-            <main style={{ minHeight: 'calc(100vh - 64px - 81px)' }}>{children}</main>
-            <footer
-              style={{
-                borderTop: '1px solid rgba(15, 23, 42, 0.08)',
-                background: '#fff',
-                padding: '24px',
-              }}
-            >
-              <div
-                style={{
-                  maxWidth: 1200,
-                  margin: '0 auto',
-                  color: '#64748b',
-                  fontSize: 13,
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  gap: 12,
-                  flexWrap: 'wrap',
-                }}
-              >
-                <span>VibeTools · 清单驱动 · 信任可查</span>
-                <span>内容与清单以 GitHub 仓库为准</span>
-              </div>
-            </footer>
+            <div style={{ display: 'flex', minHeight: '100vh', flexDirection: 'column' }}>
+              <SiteHeader />
+              <main style={{ flex: 1 }}>{children}</main>
+              <SiteFooter />
+            </div>
           </Providers>
         </AntdRegistry>
       </body>

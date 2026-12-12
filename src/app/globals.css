@@ -28,3 +28,18 @@ a {
 ::selection {
   background: #d6e4ff;
 }
+
+/* 头部导航：桌面显示文字导航，窄屏折叠为菜单按钮 */
+.vt-mobile-nav {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .vt-desktop-nav {
+    display: none !important;
+  }
+
+  .vt-mobile-nav {
+    display: flex !important;
+  }
+}
