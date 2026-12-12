@@ -63,6 +63,12 @@ test('src/generated/registry.json 通过 registry Schema', () => {
   assert.equal(validateRegistry(registry), true, ajv.errorsText(validateRegistry.errors));
 });
 
+test('server/data/registry.json 与服务端读取的前端注册表一致', () => {
+  const client = fs.readFileSync(path.join(ROOT, 'src', 'generated', 'registry.json'), 'utf8');
+  const server = fs.readFileSync(path.join(ROOT, 'server', 'data', 'registry.json'), 'utf8');
+  assert.equal(server, client, 'server/data/registry.json 必须与 src/generated/registry.json 一致');
+});
+
 test('wasm 工具的 worker loader 已生成', () => {
   const registry = readJson(path.join(ROOT, 'src', 'generated', 'registry.json'));
   const workers = registry.tools.filter((tool) => tool.native?.worker);

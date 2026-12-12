@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
@@ -18,9 +19,16 @@ app = FastAPI(
     description="清单校验、注册表生成与目录数据的控制面。公共站点不依赖此服务的请求路径。",
 )
 
+_allowed_origins = os.environ.get("VIBETOOLS_ALLOWED_ORIGINS", "").strip()
+ALLOWED_ORIGINS = (
+    [origin.strip() for origin in _allowed_origins.split(",") if origin.strip()]
+    if _allowed_origins
+    else ["http://localhost:3000", "http://127.0.0.1:3000"]
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=False,
     allow_methods=["GET"],
     allow_headers=["*"],

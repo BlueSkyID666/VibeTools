@@ -101,6 +101,7 @@ pnpm gen
 会更新：
 
 - `src/generated/registry.json` — 目录条目与策展数据
+- `server/data/registry.json` — 控制面服务读取的同一份注册表（Vercel server 服务打包用）
 - `src/generated/tool-loaders.tsx` — native 工具的动态加载映射
 - `src/generated/tool-worker-loaders.ts` — wasm 工具的 Worker 懒加载映射
 - `public/generated/tools/<id>/` — 从 `tools/<id>/assets/` 复制的图标/预览

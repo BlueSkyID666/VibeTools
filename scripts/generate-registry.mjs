@@ -4,6 +4,7 @@
  *
  * Reads tools/<id>/manifest.json, merges catalog/curation/*, and writes:
  *   - src/generated/registry.json
+ *   - server/data/registry.json（控制面服务打包用，内容与上面一致）
  *   - src/generated/tool-loaders.tsx
  *
  * Zero runtime dependencies. `--check` fails when generated output drifts.
@@ -21,6 +22,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOOLS_DIR = path.join(ROOT, 'tools');
 const CURATION_DIR = path.join(ROOT, 'catalog', 'curation');
 const OUT_REGISTRY = path.join(ROOT, 'src', 'generated', 'registry.json');
+const OUT_SERVER_REGISTRY = path.join(ROOT, 'server', 'data', 'registry.json');
 const OUT_LOADERS = path.join(ROOT, 'src', 'generated', 'tool-loaders.tsx');
 const OUT_WORKERS = path.join(ROOT, 'src', 'generated', 'tool-worker-loaders.ts');
 const CHECK = process.argv.includes('--check');
@@ -359,10 +361,14 @@ async function main() {
 
   if (CHECK) {
     const currentRegistry = existsSync(OUT_REGISTRY) ? await readFile(OUT_REGISTRY, 'utf8') : '';
+    const currentServerRegistry = existsSync(OUT_SERVER_REGISTRY)
+      ? await readFile(OUT_SERVER_REGISTRY, 'utf8')
+      : '';
     const currentLoaders = existsSync(OUT_LOADERS) ? await readFile(OUT_LOADERS, 'utf8') : '';
     const currentWorkers = existsSync(OUT_WORKERS) ? await readFile(OUT_WORKERS, 'utf8') : '';
     const drift = [];
     if (currentRegistry !== registrySource) drift.push(path.relative(ROOT, OUT_REGISTRY));
+    if (currentServerRegistry !== registrySource) drift.push(path.relative(ROOT, OUT_SERVER_REGISTRY));
     if (currentLoaders !== loadersSource) drift.push(path.relative(ROOT, OUT_LOADERS));
     if (currentWorkers !== workersSource) drift.push(path.relative(ROOT, OUT_WORKERS));
     if (drift.length > 0) {
@@ -375,6 +381,8 @@ async function main() {
 
   await mkdir(path.dirname(OUT_REGISTRY), { recursive: true });
   await writeFile(OUT_REGISTRY, registrySource, 'utf8');
+  await mkdir(path.dirname(OUT_SERVER_REGISTRY), { recursive: true });
+  await writeFile(OUT_SERVER_REGISTRY, registrySource, 'utf8');
   await writeFile(OUT_LOADERS, loadersSource, 'utf8');
   await writeFile(OUT_WORKERS, workersSource, 'utf8');
   console.log(`generate-registry: ${sorted.length} 个工具，inputDigest=${inputDigest.slice(0, 12)}…`);

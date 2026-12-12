@@ -4,11 +4,12 @@ import { AntdRegistry } from '@ant-design/nextjs-registry';
 import { Providers } from '@/components/providers';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
+import { SITE_URL } from '@/lib/site';
 
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://vibetools.dev'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'VibeTools · 发现可信的工具',
     template: '%s · VibeTools',

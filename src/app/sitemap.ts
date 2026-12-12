@@ -1,8 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 import { CATEGORY_LABELS, tools } from '@/lib/registry';
-
-const SITE_URL = 'https://vibetools.dev';
+import { SITE_URL } from '@/lib/site';
 
 export const dynamic = 'force-static';
 

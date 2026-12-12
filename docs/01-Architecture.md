@@ -348,6 +348,7 @@ Vercel 构建执行 `manifests:check → catalog:check → gen → build` 的快
 | `src/generated/registry.ts` | 带类型的注册表 | Shell、测试 |
 | `src/generated/search-index.json` | 轻量搜索索引（可选，待实现） | 客户端搜索 |
 | `src/generated/tool-loaders.tsx` | `native`：`id → dynamic(import(...))` | ToolHost |
+| `server/data/registry.json` | 与 `src/generated/registry.json` 字节一致的副本；随 FastAPI 服务打包 | 控制面 API |
 | `src/generated/tool-worker-loaders.ts` | `native wasm`：`id → 懒加载 worker` | Worker 运行时 |
 | `src/generated/tool-handlers.ts` | `native api`：`id → () => import(handler)`（api 运行时待实现） | API 代理 |
 | `public/generated/tools/<id>/…` | 图标、预览图、截图 | 详情页、OG image |
