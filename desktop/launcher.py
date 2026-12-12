@@ -35,6 +35,11 @@ def _setup_logging() -> logging.Logger:
 
 logger = _setup_logging()
 
+if sys.stdout is None:
+    sys.stdout = open(os.devnull, "w", encoding="utf-8")  # noqa: SIM115
+if sys.stderr is None:
+    sys.stderr = open(os.devnull, "w", encoding="utf-8")  # noqa: SIM115
+
 
 def pick_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
@@ -104,10 +109,13 @@ def main() -> int:
     base = f"http://{HOST}:{port}"
     logger.info("starting VibeTools on %s (frozen=%s)", base, hasattr(sys, "_MEIPASS"))
 
+    logger.info("importing uvicorn")
     import uvicorn
 
+    logger.info("importing FastAPI app")
     from vibetools.api import app as fastapi_app
 
+    logger.info("starting uvicorn server")
     server = uvicorn.Server(
         uvicorn.Config(
             fastapi_app,
@@ -115,14 +123,17 @@ def main() -> int:
             port=port,
             log_level="warning",
             access_log=False,
+            log_config=None,
         )
     )
     thread = threading.Thread(target=server.run, name="vibetools-api", daemon=True)
     thread.start()
+    logger.info("uvicorn thread started")
 
     if not wait_health(base):
         logger.error("control plane did not become healthy in time")
         return 1
+    logger.info("control plane healthy")
 
     try:
         import webview
@@ -148,4 +159,10 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except SystemExit:
+        raise
+    except BaseException:
+        logger.exception("fatal error")
+        raise
