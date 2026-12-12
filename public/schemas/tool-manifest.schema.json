@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://vibetools.dev/schemas/tool-manifest.schema.json",
+  "$id": "https://vibetools-liard.vercel.app/schemas/tool-manifest.schema.json",
   "title": "VibeTools Tool Manifest",
   "type": "object",
   "additionalProperties": false,

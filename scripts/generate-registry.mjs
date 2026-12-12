@@ -32,7 +32,7 @@ const GENERATED_BY = 'scripts/generate-registry.mjs';
 const SCHEMA_DIR = path.join(ROOT, 'public', 'schemas');
 const MANIFEST_SCHEMA_PATH = path.join(SCHEMA_DIR, 'tool-manifest.schema.json');
 const REGISTRY_SCHEMA_PATH = path.join(SCHEMA_DIR, 'tools-registry.schema.json');
-const SCHEMA_URL = 'https://vibetools.dev/schemas/tools-registry.schema.json';
+const SCHEMA_URL = 'https://vibetools-liard.vercel.app/schemas/tools-registry.schema.json';
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 addFormats(ajv);

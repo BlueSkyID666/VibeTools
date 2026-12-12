@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://vibetools.dev/schemas/tools-registry.schema.json",
+  "$id": "https://vibetools-liard.vercel.app/schemas/tools-registry.schema.json",
   "title": "VibeTools Registry",
   "type": "object",
   "additionalProperties": false,

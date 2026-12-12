@@ -338,7 +338,7 @@ flowchart LR
 
 Vercel 构建执行 `manifests:check → catalog:check → gen → build` 的快速路径；完整 `verify` 在 GitHub Actions 并行执行。两边必须调用同一脚本，禁止在 Vercel 配置里另写一套。
 
-> 当前实现状态（v0.5）：`manifests:check`（Schema + 语义）、`catalog:check`（策展引用/结构）、`downloads:check`（制品格式）、`gen` / `gen:check`（含 `src/generated/tool-worker-loaders.ts`）、`typecheck`、`test`、`build`、`verify` 已落地，生成器用 Ajv 校验 `public/schemas/*.schema.json`；`wasm` 运行时（Worker + 超时/取消）已接入，示例见 `tools/word-count`。`api` 运行时与 `/api/t/[id]` 代理尚未落地：它需要 server 部署形态，与桌面静态导出互斥，待部署决策（见 §14 风险/待办）。`lint`、`budget`、`test:e2e`、`links:check` 仍是后续目标。
+> 当前实现状态（v0.5）：`manifests:check`（Schema + 语义）、`catalog:check`（策展引用/结构）、`downloads:check`（制品格式）、`gen` / `gen:check`（含 `src/generated/tool-worker-loaders.ts`）、`typecheck`、`test`、`build`、`verify` 已落地，生成器用 Ajv 校验 `public/schemas/*.schema.json`；`wasm` 运行时（Worker + 超时/取消）已接入，示例见 `tools/word-count`。`api` 运行时与 `/api/t/[id]` 代理尚未落地：它需要 server 部署形态，与桌面静态导出互斥，待部署决策（见 §14 风险/待办）。`lint`、`budget`、`test:e2e`、`links:check` 仍是后续目标。公共站点已部署在 https://vibetools-liard.vercel.app（Vercel Services：Next 前端 + FastAPI 控制面；`/api/v1/*`、`/health` 公开）。
 
 ### 8.3 生成物
 

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vibetools.dev/schemas/tools-registry.schema.json",
+  "$schema": "https://vibetools-liard.vercel.app/schemas/tools-registry.schema.json",
   "schemaVersion": 2,
   "generatedBy": "scripts/generate-registry.mjs",
   "platformVersion": "1.0.0",

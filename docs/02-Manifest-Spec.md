@@ -407,7 +407,7 @@ flowchart LR
 
 ### 6.1 使用方式
 
-- 草案：JSON Schema **Draft 2020-12**；`$id` 为 `https://vibetools.dev/schemas/tool-manifest.schema.json`。
+- 草案：JSON Schema **Draft 2020-12**；`$id` 为 `https://vibetools-liard.vercel.app/schemas/tool-manifest.schema.json`。
 - 作者清单可带 `$schema` 指向该文件；构建器不依赖网络，内置同一份 Schema。
 - Schema 只做**结构校验**；路径穿越、URL 策略、信任、重复制品、弃用引用等由第 9 节语义规则补齐。
 - 新增 `kind` 必须同时更新 Schema 的 `then` 分支与本文第 4、5、9 节；禁止只改代码不改契约。
@@ -417,7 +417,7 @@ flowchart LR
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://vibetools.dev/schemas/tool-manifest.schema.json",
+  "$id": "https://vibetools-liard.vercel.app/schemas/tool-manifest.schema.json",
   "title": "VibeTools Tool Manifest",
   "type": "object",
   "additionalProperties": false,
@@ -866,7 +866,7 @@ flowchart LR
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://vibetools.dev/schemas/tools-registry.schema.json",
+  "$id": "https://vibetools-liard.vercel.app/schemas/tools-registry.schema.json",
   "title": "VibeTools Registry",
   "type": "object",
   "additionalProperties": false,
@@ -1172,7 +1172,7 @@ flowchart LR
 
 ```json
 {
-  "$schema": "https://vibetools.dev/schemas/tools-registry.schema.json",
+  "$schema": "https://vibetools-liard.vercel.app/schemas/tools-registry.schema.json",
   "schemaVersion": 2,
   "generatedBy": "scripts/generate-registry.mjs",
   "platformVersion": "1.0.0",
@@ -1697,7 +1697,7 @@ Schema 管结构，本节管**跨字段、文件系统、策略与引用**。错
 
 ```json
 {
-  "$schema": "https://vibetools.dev/schemas/tool-manifest.schema.json",
+  "$schema": "https://vibetools-liard.vercel.app/schemas/tool-manifest.schema.json",
   "manifestVersion": 1,
   "id": "hello-world",
   "version": "1.0.0",
@@ -1711,7 +1711,7 @@ Schema 管结构，本节管**跨字段、文件系统、策略与引用**。错
   "screenshots": ["./assets/preview.png"],
   "author": { "name": "VibeTools Core", "github": "vibetools" },
   "license": "MIT",
-  "homepage": "https://vibetools.dev/tools/hello-world",
+  "homepage": "https://vibetools-liard.vercel.app/tools/hello-world",
   "repository": "https://github.com/vibetools/vibetools",
   "engines": "^1.0.0",
   "status": "stable",
@@ -1740,7 +1740,7 @@ Schema 管结构，本节管**跨字段、文件系统、策略与引用**。错
   "screenshots": ["./assets/shot-1.png", "./assets/shot-2.png"],
   "author": { "name": "VibeTools Core", "github": "vibetools" },
   "license": "MIT",
-  "homepage": "https://vibetools.dev/tools/pdf-to-word",
+  "homepage": "https://vibetools-liard.vercel.app/tools/pdf-to-word",
   "repository": "https://github.com/vibetools/vibetools",
   "engines": "^1.0.0",
   "status": "beta",

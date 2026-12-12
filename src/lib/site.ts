@@ -12,5 +12,5 @@ const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 const vercelProduction = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
 
 export const SITE_URL = normalize(
-  configured || (vercelProduction ? `https://${vercelProduction}` : 'https://vibetools.dev'),
+  configured || (vercelProduction ? `https://${vercelProduction}` : 'https://vibetools-liard.vercel.app'),
 );
